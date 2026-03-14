@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 4 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 4: Cost Management (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Fixed Cost", a: "Cost remains constant in total, regardless of activity."},
+            {q: "Variable Cost", a: "Cost changes in total in direct proportion to activity."},
+            {q: "Fixed Cost Per Unit", a: "Decreases as volume increases."},
+            {q: "Variable Cost Per Unit", a: "Remains constant."},
+            {q: "Direct Costs", a: "Can be easily and conveniently traced to a cost object."},
+            {q: "Indirect Costs", a: "Cannot be easily traced (Overhead)."},
+            {q: "Product Cost", a: "Inventoriable cost. Expensed as COGS when sold."},
+            {q: "Period Cost", a: "Expensed in the period incurred (SG&A)."},
+            {q: "Direct Materials (DM)", a: "Raw materials that become an integral part of the product."},
+            {q: "Direct Labor (DL)", a: "Labor costs that can be easily traced to individual units."},
+            {q: "Manufacturing Overhead (MOH)", a: "All manufacturing costs except DM and DL."},
+            {q: "Prime Cost Formula", a: "Direct Materials + Direct Labor."},
+            {q: "Conversion Cost Formula", a: "Direct Labor + Manufacturing Overhead."},
+            {q: "Mixed Cost", a: "Contains both variable and fixed elements."},
+            {q: "Relevant Range", a: "Range of activity where cost behavior assumptions are valid."},
+            {q: "Opportunity Cost", a: "Potential benefit given up when one alternative is selected."},
+            {q: "Sunk Cost", a: "Cost that has already been incurred and cannot be changed. Ignore it."},
+            {q: "Predetermined Overhead Rate", a: "Estimated Total Overhead / Estimated Total Allocation Base."},
+            {q: "Cost Driver", a: "A factor that causes overhead costs (e.g., machine hours)."},
+            {q: "High-Low Method", a: "Method to separate mixed costs using highest and lowest activity points."},
+            {q: "Cost of Goods Manufactured", a: "Total cost of work completed during the period."},
+            {q: "Cost of Goods Sold", a: "Cost of items sold to customers."},
+            {q: "Absorption Costing", a: "Treats Fixed MOH as a product cost (Required for GAAP)."},
+            {q: "Variable Costing", a: "Treats Fixed MOH as a period cost (Internal use)."},
+            {q: "Traceability", a: "The ability to assign a cost to a cost object."},
+            {q: "Allocation", a: "Assigning indirect costs to cost objects using a rate."},
+            {q: "Inventoriable Cost", a: "Another name for Product Cost."},
+            {q: "SG&A", a: "Selling, General, and Administrative Expenses (Period Costs)."},
+            {q: "Indirect Materials", a: "Small items (glue, nails) treated as Overhead."},
+            {q: "Indirect Labor", a: "Factory support staff (janitors, supervisors) treated as Overhead."},
+            {q: "Total Cost Equation", a: "Y = a + bX"},
+            {q: "Step-Fixed Cost", a: "Cost remains fixed over a wide range, then jumps to a new level."},
+            {q: "Committed Fixed Cost", a: "Long-term, hard to reduce (Depreciation on building)."},
+            {q: "Discretionary Fixed Cost", a: "Short-term, can be cut (Advertising, Training)."},
+            {q: "Operating Leverage", a: "Measure of how sensitive net income is to percentage change in sales."},
+            {q: "Idle Capacity", a: "Unused production capability."},
+            {q: "Differential Cost", a: "Difference in cost between two alternatives."},
+            {q: "Marginal Cost", a: "Cost to produce one additional unit."},
+            {q: "Average Cost", a: "Total Cost / Total Units."},
+            {q: "Work in Process (WIP)", a: "Goods started but not yet completed."},
+            {q: "Finished Goods (FG)", a: "Completed goods waiting to be sold."},
+            {q: "Raw Materials Inventory", a: "Materials waiting to be used in production."},
+            {q: "Factory Utilities", a: "Manufacturing Overhead."},
+            {q: "HQ Utilities", a: "Period Cost (Admin Expense)."},
+            {q: "Sales Commission", a: "Period Cost (Selling Expense)."},
+            {q: "Factory Rent", a: "Manufacturing Overhead."},
+            {q: "Assembly Line Wages", a: "Direct Labor."},
+            {q: "Supervisor Salary", a: "Indirect Labor (MOH)."},
+            {q: "Tires for Scooter", a: "Direct Material."},
+            {q: "Grease for Machines", a: "Indirect Material (MOH)."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

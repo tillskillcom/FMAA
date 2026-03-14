@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 1 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 1: Accounting Cycle (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "The Accounting Equation", a: "Assets = Liabilities + Equity."},
+            {q: "Debit (Dr) means...", a: "The Left side."},
+            {q: "Credit (Cr) means...", a: "The Right side."},
+            {q: "To increase an Asset...", a: "Debit it."},
+            {q: "To increase a Liability...", a: "Credit it."},
+            {q: "To increase Equity...", a: "Credit it."},
+            {q: "To increase Revenue...", a: "Credit it."},
+            {q: "To increase an Expense...", a: "Debit it."},
+            {q: "To increase Dividends...", a: "Debit it."},
+            {q: "Normal Balance of Cash", a: "Debit."},
+            {q: "Normal Balance of Accounts Payable", a: "Credit."},
+            {q: "Normal Balance of Common Stock", a: "Credit."},
+            {q: "Normal Balance of Sales Revenue", a: "Credit."},
+            {q: "Normal Balance of Rent Expense", a: "Debit."},
+            {q: "Journal Entry", a: "The chronological record of a transaction."},
+            {q: "General Ledger", a: "The collection of all accounts and their balances."},
+            {q: "Posting", a: "The process of transferring amounts from Journal to Ledger."},
+            {q: "Trial Balance", a: "A list of all accounts to ensure Debits equal Credits."},
+            {q: "Asset Definition", a: "Resource owned by business with future economic value."},
+            {q: "Liability Definition", a: "Obligation owed to outsiders."},
+            {q: "Equity Definition", a: "Owner's residual interest (Assets - Liabilities)."},
+            {q: "Double Entry Accounting", a: "Every transaction affects at least two accounts."},
+            {q: "Compound Entry", a: "A journal entry involving 3 or more accounts."},
+            {q: "Source Document", a: "Evidence of a transaction (Receipt, Invoice)."},
+            {q: "T-Account", a: "A simplified visual representation of a ledger account."},
+            {q: "Chart of Accounts", a: "A list of all account names and numbers used by a company."},
+            {q: "Historical Cost Principle", a: "Assets are recorded at their original purchase cost."},
+            {q: "Entity Concept", a: "Business finances must be separate from personal finances."},
+            {q: "Materiality", a: "Small amounts (staplers) can be expensed immediately."},
+            {q: "Revenue Recognition", a: "Record revenue when earned (not necessarily when cash is received)."},
+            {q: "Accounts Receivable", a: "Asset. Money owed to us by customers."},
+            {q: "Accounts Payable", a: "Liability. Money we owe to suppliers."},
+            {q: "Notes Payable", a: "Liability. A written promise to pay (Loan)."},
+            {q: "Prepaid Insurance", a: "Asset. Payment made in advance for coverage."},
+            {q: "Unearned Revenue", a: "Liability. Cash received before service is performed."},
+            {q: "Retained Earnings", a: "Equity. Profits reinvested in the business."},
+            {q: "Dividends", a: "Distribution of earnings to owners (Reduces Equity)."},
+            {q: "DEALER (Debit Side)", a: "Dividends, Expenses, Assets."},
+            {q: "DEALER (Credit Side)", a: "Liabilities, Equity, Revenue."},
+            {q: "If Assets = 100 and Liab = 40, Equity = ?", a: "60."},
+            {q: "Buying Equipment on Credit", a: "Dr Equipment / Cr Accounts Payable."},
+            {q: "Paying a Supplier", a: "Dr Accounts Payable / Cr Cash."},
+            {q: "Receiving Cash for Service", a: "Dr Cash / Cr Revenue."},
+            {q: "Sending an Invoice to Customer", a: "Dr Accounts Receivable / Cr Revenue."},
+            {q: "Receiving Cash from Customer (Previous Invoice)", a: "Dr Cash / Cr Accounts Receivable."},
+            {q: "Paying Rent", a: "Dr Rent Expense / Cr Cash."},
+            {q: "Owner Invests Cash", a: "Dr Cash / Cr Common Stock."},
+            {q: "Trial Balance Error", a: "If Dr does not equal Cr, there is a mistake."},
+            {q: "Fiscal Year", a: "The 12-month period used for accounting purposes."},
+            {q: "Accounting Cycle Step 1", a: "Analyze Transactions."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

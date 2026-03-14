@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 6 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 6: Variance Analysis (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Variance", a: "Difference between Actual results and Budgeted results."},
+            {q: "Favorable Variance (F)", a: "Increases Operating Income (Revenue > Budget or Cost < Budget)."},
+            {q: "Unfavorable Variance (U)", a: "Decreases Operating Income (Revenue < Budget or Cost > Budget)."},
+            {q: "Static Budget", a: "Prepared for only one planned level of activity."},
+            {q: "Flexible Budget", a: "Adjusted to the actual level of activity (Standard Price x Actual Qty)."},
+            {q: "Sales Volume Variance", a: "Difference between Static Budget and Flexible Budget."},
+            {q: "Flexible Budget Variance", a: "Difference between Flexible Budget and Actual Results."},
+            {q: "Standard Cost", a: "Budgeted cost for a single unit of product."},
+            {q: "DM Price Variance Formula", a: "(Actual Price - Std Price) x Actual Quantity."},
+            {q: "DM Usage Variance Formula", a: "(Actual Qty - Std Qty) x Std Price."},
+            {q: "DL Rate Variance Formula", a: "(Actual Rate - Std Rate) x Actual Hours."},
+            {q: "DL Efficiency Variance Formula", a: "(Actual Hours - Std Hours) x Std Rate."},
+            {q: "Responsibility for Price Variance", a: "Purchasing Manager."},
+            {q: "Responsibility for Usage Variance", a: "Production Manager."},
+            {q: "Responsibility for Rate Variance", a: "HR or Production Manager (scheduling)."},
+            {q: "Responsibility for Efficiency Variance", a: "Production Supervisor."},
+            {q: "Management by Exception", a: "Investigating only significant variances."},
+            {q: "Ideal Standards", a: "Assume 100% efficiency (Perfection)."},
+            {q: "Practical Standards", a: "Allow for normal downtime and waste. Better for motivation."},
+            {q: "Standard Quantity (SQ)", a: "Standard unit quantity x Actual Units Produced."},
+            {q: "Benchmarking", a: "Comparing standards to industry leaders."},
+            {q: "Cost Control", a: "Measured by the Flexible Budget Variance."},
+            {q: "Volume Impact", a: "Measured by the Sales Volume Variance."},
+            {q: "Price Variance Cause", a: "Market price changes, rush orders, volume discounts."},
+            {q: "Usage Variance Cause", a: "Machine malfunction, poor quality materials, theft."},
+            {q: "Rate Variance Cause", a: "Overtime, hiring more experienced/expensive workers."},
+            {q: "Efficiency Variance Cause", a: "Poor training, fatigue, equipment failure."},
+            {q: "AQ", a: "Actual Quantity Purchased/Used."},
+            {q: "AP", a: "Actual Price Paid."},
+            {q: "SQ", a: "Standard Quantity Allowed for Actual Output."},
+            {q: "SP", a: "Standard Price."},
+            {q: "Sales Price Variance", a: "(Actual SP - Budget SP) x Actual Units Sold."},
+            {q: "Favorable Revenue Variance", a: "Actual Revenue > Budgeted Revenue."},
+            {q: "Total Variance", a: "Price Variance + Efficiency Variance."},
+            {q: "Level 1 Analysis", a: "Static Budget Variance."},
+            {q: "Level 2 Analysis", a: "Flexible Budget Variance + Sales Volume Variance."},
+            {q: "Level 3 Analysis", a: "Price and Efficiency Variances."},
+            {q: "Budgetary Slack", a: "Intentionally setting easy targets."},
+            {q: "Continuous Improvement", a: "Variances should decrease over time."},
+            {q: "Sales Mix Variance", a: "Impact of selling a different proportion of products than planned."},
+            {q: "Market Share Variance", a: "Impact of changes in the company's share of the market."},
+            {q: "Fixed Overhead Budget Variance", a: "Actual Fixed Overhead - Budgeted Fixed Overhead."},
+            {q: "Fixed Overhead Volume Variance", a: "Budgeted Fixed Overhead - Applied Fixed Overhead."},
+            {q: "Applied Overhead", a: "Predetermined Rate x Standard Hours Allowed."},
+            {q: "Underapplied Overhead", a: "Actual > Applied (Unfavorable)."},
+            {q: "Overapplied Overhead", a: "Actual < Applied (Favorable)."},
+            {q: "Performance Evaluation", a: "Using variances to judge manager performance."},
+            {q: "Why use Standard Costs?", a: "To facilitate planning, control, and product costing."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

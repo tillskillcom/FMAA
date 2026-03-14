@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 7: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .triangle-vis { position: relative; width: 150px; height: 120px; }
+        .tri-side { position: absolute; font-size: 0.7rem; font-weight: bold; background: #eee; padding: 5px; border-radius: 4px; transition: background 0.3s; }
+        .sod-cont { display: flex; gap: 5px; }
+        .sod-box { border: 2px dashed #ccc; padding: 10px; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; }
+        .sod-box.active { border-color: #27ae60; background: #e8f8f5; }
+        .bank-rec { display: flex; justify-content: space-between; width: 100%; font-size: 0.8rem; border-bottom: 2px solid #333; }
+        .ethics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; }
+        .eth-btn { padding: 5px; border: 1px solid #ccc; cursor: pointer; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 7: Controls & Ethics</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. The Fraud Triangle</div><div class="card-icon">🔺</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="triangle-vis">
+                    <div class="tri-side" id="tri-p" style="top:0; left:40px;">Pressure</div>
+                    <div class="tri-side" id="tri-o" style="bottom:0; left:0;">Opportunity</div>
+                    <div class="tri-side" id="tri-r" style="bottom:0; right:0;">Rational</div>
+                </div>
+                <div class="controls">
+                    <button onclick="fixTri()">Apply Controls</button>
+                </div>
+                <div class="result-box" id="tri-res">Risk High</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Segregation of Duties (ARC)</div><div class="card-icon">🔐</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="sod-cont">
+                    <div class="sod-box" id="sod-a" onclick="selSod('a')">A</div>
+                    <div class="sod-box" id="sod-r" onclick="selSod('r')">R</div>
+                    <div class="sod-box" id="sod-c" onclick="selSod('c')">C</div>
+                </div>
+                <div class="result-box" id="sod-desc">Select a Letter</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Bank Reconciliation</div><div class="card-icon">🏦</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="bank-rec">
+                    <div>Bank: $100</div>
+                    <div>Book: $80</div>
+                </div>
+                <div class="controls">
+                    <button onclick="adjBank()">Deposit in Transit (+$20)</button>
+                </div>
+                <div class="result-box" id="rec-res">Unmatched</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Ethics Sorter</div><div class="card-icon">🧭</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-weight:bold; margin-bottom:5px;">"Conflict of Interest"</div>
+                <div class="ethics-grid">
+                    <button class="eth-btn" onclick="chkEth('c')">Competence</button>
+                    <button class="eth-btn" onclick="chkEth('cf')">Confidentiality</button>
+                    <button class="eth-btn" onclick="chkEth('i')">Integrity</button>
+                    <button class="eth-btn" onclick="chkEth('cr')">Credibility</button>
+                </div>
+                <div class="result-box" id="eth-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Preventive vs Detective</div><div class="card-icon">🛡️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-weight:bold;">Security Camera</div>
+                <div class="controls">
+                    <button onclick="chkType('p')">Preventive</button>
+                    <button onclick="chkType('d')">Detective</button>
+                </div>
+                <div class="result-box" id="type-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Collusion Risk</div><div class="card-icon">🤝</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem;">🔓</div>
+                <div class="result-box">SoD Fails against Collusion</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Lapping Scheme</div><div class="card-icon">🔄</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; font-size:0.7rem;">
+                    <div style="border:1px solid #333; padding:2px;">Cust A Pays</div>➡️
+                    <div style="border:1px solid #333; padding:2px;">Steal</div>➡️
+                    <div style="border:1px solid #333; padding:2px;">Cust B Pays</div>➡️
+                    <div style="border:1px solid #333; padding:2px;">Cover A</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Ghost Employees</div><div class="card-icon">👻</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Payroll vs HR</div>
+                <div class="result-box">Separate Hiring from Paying</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Reasonable Assurance</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Cost: $1000 | Risk: $50</div>
+                <div class="result-box" style="color:#e74c3c;">Don't implement control</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Tone at the Top</div><div class="card-icon">📢</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem;">👔</div>
+                <div class="result-box">Ethical Leadership</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Whistleblowing</div><div class="card-icon">📣</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls"><button onclick="alert('Reported!')">Report Fraud</button></div>
+                <div class="result-box">Required by Ethics</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Audit Trail</div><div class="card-icon">👣</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.7rem;">Inv -> PO -> Rec Rep -> Check</div>
+                <div class="result-box">Paper Trail Verification</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. Triangle
+        function fixTri() {
+            document.getElementById('tri-o').style.background = "#27ae60";
+            document.getElementById('tri-res').innerText = "Opportunity Removed";
+            document.getElementById('tri-res').style.color = "#27ae60";
+        }
+
+        // 2. SoD
+        function selSod(t) {
+            const d = document.getElementById('sod-desc');
+            if(t==='a') d.innerText="Authorization (Signing)";
+            if(t==='r') d.innerText="Recording (Ledger)";
+            if(t==='c') d.innerText="Custody (Holding)";
+        }
+
+        // 3. Bank Rec
+        function adjBank() {
+            document.getElementById('rec-res').innerText = "$100 + $20 = $120. Wait... Book is $80.";
+            // Simplified logic visual
+            setTimeout(() => { document.getElementById('rec-res').innerText = "Adjust Both to Match"; }, 1000);
+        }
+
+        // 4. Ethics
+        function chkEth(t) {
+            const r = document.getElementById('eth-res');
+            if(t==='i') { r.innerText="Correct (Integrity)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong"; r.style.color="#e74c3c"; }
+        }
+
+        // 5. Type
+        function chkType(t) {
+            const r = document.getElementById('type-res');
+            // Camera can be both, but usually Detective (review footage) or Preventive (deterrent).
+            // Let's say Detective for finding theft.
+            if(t==='d') { r.innerText="Detective (Review Footage)"; r.style.color="#27ae60"; }
+            else { r.innerText="Also Preventive (Deterrent)"; r.style.color="#f39c12"; }
+        }
+    </script>
+</body>
+</html>

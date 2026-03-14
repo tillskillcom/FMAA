@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 3: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=range] { width: 100%; cursor: pointer; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .budget-flow { display: flex; gap: 5px; align-items: center; }
+        .flow-node { border: 1px solid #333; padding: 5px; border-radius: 4px; background: #fff; font-size: 0.7rem; }
+        .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 100px; width: 100%; border-bottom: 2px solid #333; }
+        .bar { width: 30%; background: #3498db; transition: height 0.3s; }
+        .prod-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; text-align: right; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 3: Planning & Budgeting</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. Master Budget Flow</div><div class="card-icon">🌊</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="budget-flow">
+                    <div class="flow-node" id="n1">Sales</div>➡️
+                    <div class="flow-node" id="n2">Prod</div>➡️
+                    <div class="flow-node" id="n3">Cash</div>
+                </div>
+                <div class="controls"><button onclick="flowAnim()">Start Sequence</button></div>
+                <div class="result-box" id="flow-res">Waiting...</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Top-Down vs Bottom-Up</div><div class="card-icon">🆚</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="selMeth('td')">Top-Down</button>
+                    <button onclick="selMeth('bu')">Bottom-Up</button>
+                </div>
+                <div class="result-box" id="meth-res">Select Method</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Production Calculator</div><div class="card-icon">🏭</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="prod-calc">
+                    <div>Sales:</div><div>1000</div>
+                    <div>+ End Inv:</div><div><input type="number" id="ei" value="100" style="width:50px"></div>
+                    <div>- Beg Inv:</div><div>(50)</div>
+                </div>
+                <div class="controls"><button onclick="calcProd()">Calculate</button></div>
+                <div class="result-box" id="prod-res">Prod: ?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Cash Lag (Cycle)</div><div class="card-icon">⏳</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; justify-content:space-between; width:100%; font-size:0.8rem;">
+                    <div style="color:red">Spend (Day 0)</div>
+                    <div style="color:green">Collect (Day 60)</div>
+                </div>
+                <div style="width:100%; height:10px; background:#eee; margin:10px 0; position:relative;">
+                    <div style="position:absolute; left:0; width:100%; height:100%; background:linear-gradient(to right, red, transparent, green);"></div>
+                </div>
+                <div class="result-box">Gap = Need for Working Capital</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Budgetary Slack</div><div class="card-icon">🛌</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">True Capability: 100 units</div>
+                <div class="controls"><button onclick="addSlack()">Add Slack</button></div>
+                <div class="result-box" id="slack-res">Budget: 100 (Honest)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Zero-Based Budgeting</div><div class="card-icon">0️⃣</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem;">$0</div>
+                <div class="controls"><button onclick="justifyExp()">Justify Expense</button></div>
+                <div class="result-box" id="zbb-res">No Budget Approved</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Sales Forecast</div><div class="card-icon">📈</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="bar-chart">
+                    <div class="bar" style="height:40%"></div>
+                    <div class="bar" style="height:60%"></div>
+                    <div class="bar" style="height:80%"></div>
+                </div>
+                <div class="result-box">Trend Analysis</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Op vs Fin Budgets</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="bud-name" style="font-weight:bold;">Direct Labor</div>
+                <div class="controls">
+                    <button onclick="clsBud('op')">Operating</button>
+                    <button onclick="clsBud('fin')">Financial</button>
+                </div>
+                <div class="result-box" id="cls-res">Classify</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Safety Stock</div><div class="card-icon">🛡️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="width:100px; height:50px; border:2px dashed #333; display:flex; align-items:center; justify-content:center;">Inventory</div>
+                <div class="controls"><input type="range" oninput="updSafe(this.value)"></div>
+                <div class="result-box" id="safe-res">Low Stock (Risky)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Strategic vs Tactical</div><div class="card-icon">🔭</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="st('strat')">5 Years</button>
+                    <button onclick="st('tact')">1 Year</button>
+                </div>
+                <div class="result-box" id="st-res">Time Horizon</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Material Purchase</div><div class="card-icon">🔩</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Prod: 100 Units</div>
+                <div>x 2 Wheels/Unit</div>
+                <div style="border-top:1px solid #333;">= 200 Wheels</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Pro Forma</div><div class="card-icon">🔮</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem;">📄✨</div>
+                <div class="result-box">Future Financials</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. Flow
+        function flowAnim() {
+            document.getElementById('n1').style.background="#27ae60";
+            setTimeout(()=>{document.getElementById('n2').style.background="#27ae60"}, 500);
+            setTimeout(()=>{document.getElementById('n3').style.background="#27ae60"}, 1000);
+            setTimeout(()=>{document.getElementById('flow-res').innerText="Correct Sequence";}, 1200);
+        }
+
+        // 2. Method
+        function selMeth(t) {
+            const r = document.getElementById('meth-res');
+            if(t==='td') r.innerText="Fast but Risky";
+            else r.innerText="Accurate but Slow";
+        }
+
+        // 3. Calc
+        function calcProd() {
+            let s=1000, e=parseInt(document.getElementById('ei').value), b=50;
+            document.getElementById('prod-res').innerText = "Prod: " + (s+e-b);
+        }
+
+        // 5. Slack
+        function addSlack() {
+            document.getElementById('slack-res').innerText = "Budget: 80 (Sandbagging)";
+            document.getElementById('slack-res').style.color = "#e67e22";
+        }
+
+        // 6. ZBB
+        function justifyExp() {
+            document.getElementById('zbb-res').innerText = "Expense Approved!";
+            document.getElementById('zbb-res').style.color = "#27ae60";
+        }
+
+        // 8. Classify
+        function clsBud(t) {
+            const r = document.getElementById('cls-res');
+            if(t==='op') { r.innerText="Correct (Labor is Op)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong"; r.style.color="#e74c3c"; }
+        }
+
+        // 9. Safety
+        function updSafe(v) {
+            const r = document.getElementById('safe-res');
+            if(v>80) r.innerText="High Stock (High Cost)";
+            else if(v<20) r.innerText="Low Stock (Risky)";
+            else r.innerText="Optimal";
+        }
+
+        // 10. Strat
+        function st(t) {
+            const r = document.getElementById('st-res');
+            if(t==='strat') r.innerText="Strategic Plan";
+            else r.innerText="Tactical Budget";
+        }
+    </script>
+</body>
+</html>

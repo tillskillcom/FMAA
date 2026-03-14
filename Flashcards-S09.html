@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 9 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 9: Inventory (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Inventory", a: "Goods held for sale or production."},
+            {q: "Perpetual System", a: "Updates inventory records continuously after each transaction."},
+            {q: "Periodic System", a: "Updates inventory only at the end of the period via count."},
+            {q: "FIFO", a: "First-In, First-Out. Oldest costs -> COGS."},
+            {q: "LIFO", a: "Last-In, First-Out. Newest costs -> COGS."},
+            {q: "Weighted Average", a: "Cost of Goods Available / Total Units Available."},
+            {q: "Specific Identification", a: "Tracks actual cost of each specific item (e.g., cars)."},
+            {q: "LIFO Conformity Rule", a: "If LIFO is used for tax, it must be used for financial reporting."},
+            {q: "IFRS and LIFO", a: "IFRS prohibits the use of LIFO."},
+            {q: "Inflation Impact (FIFO)", a: "Low COGS, High Profit, High Ending Inventory."},
+            {q: "Inflation Impact (LIFO)", a: "High COGS, Low Profit, Low Ending Inventory (Tax Savings)."},
+            {q: "COGS Formula", a: "Beginning Inventory + Purchases - Ending Inventory."},
+            {q: "LCNRV", a: "Lower of Cost or Net Realizable Value. (Write down if value drops)."},
+            {q: "Net Realizable Value (Inventory)", a: "Estimated Selling Price - Costs to Sell."},
+            {q: "Freight-In", a: "Cost to ship goods TO us. Part of Inventory Cost."},
+            {q: "Freight-Out", a: "Cost to ship goods TO customer. Selling Expense."},
+            {q: "FOB Shipping Point", a: "Buyer owns goods once shipped. Buyer pays freight."},
+            {q: "FOB Destination", a: "Seller owns goods until delivery. Seller pays freight."},
+            {q: "Consignment", a: "Goods held by one party but owned by another. Exclude from count."},
+            {q: "Just-In-Time (JIT)", a: "Inventory system to minimize stock levels."},
+            {q: "Inventory Turnover Ratio", a: "COGS / Average Inventory."},
+            {q: "Days Sales in Inventory", a: "365 / Inventory Turnover."},
+            {q: "Gross Profit Method", a: "Estimating inventory based on historical GP %."},
+            {q: "Retail Inventory Method", a: "Estimating cost based on retail prices and cost-to-retail ratio."},
+            {q: "Inventory Error (Overstated End Inv)", a: "COGS Understated, Net Income Overstated."},
+            {q: "Inventory Error (Understated End Inv)", a: "COGS Overstated, Net Income Understated."},
+            {q: "Counterbalancing Error", a: "Inventory errors reverse themselves over 2 years."},
+            {q: "Raw Materials", a: "Goods to be used in production."},
+            {q: "Work in Process (WIP)", a: "Partially completed goods."},
+            {q: "Finished Goods", a: "Completed goods ready for sale."},
+            {q: "Purchase Discounts", a: "Reduces the cost of inventory (if Gross Method)."},
+            {q: "Shrinkage", a: "Loss of inventory due to theft or damage."},
+            {q: "Taking a Bath", a: "Massive write-down in a bad year to improve future results."},
+            {q: "LIFO Reserve", a: "Difference between FIFO and LIFO inventory values."},
+            {q: "LIFO Liquidation", a: "Selling old LIFO layers, causing artificial profit spike."},
+            {q: "Physical Count", a: "Mandatory audit procedure to verify existence."},
+            {q: "Obsolete Inventory", a: "Goods that can no longer be sold at normal price."},
+            {q: "Safety Stock", a: "Buffer inventory to prevent stockouts."},
+            {q: "Lead Time", a: "Time between ordering and receiving goods."},
+            {q: "Reorder Point", a: "Inventory level that triggers a new order."},
+            {q: "EOQ (Economic Order Quantity)", a: "Optimal order size to minimize ordering and carrying costs."},
+            {q: "Carrying Costs", a: "Cost to hold inventory (Storage, Insurance)."},
+            {q: "Stockout Costs", a: "Lost sales due to lack of inventory."},
+            {q: "Inventory Valuation", a: "Assigning a dollar value to items in stock."},
+            {q: "Conservatism", a: "Accounting principle driving LCNRV rule."},
+            {q: "Cost Flow Assumption", a: "Does not need to match physical flow of goods."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

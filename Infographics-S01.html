@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 1: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .scale-balance { width: 100%; display: flex; justify-content: center; align-items: flex-end; gap: 20px; height: 100px; border-bottom: 4px solid #333; position: relative; }
+        .scale-pan { width: 60px; background: #3498db; transition: height 0.3s; display: flex; align-items: center; justify-content: center; color: white; border-radius: 4px 4px 0 0; }
+        .t-acct { width: 150px; border-bottom: 2px solid #333; position: relative; margin-bottom: 20px; }
+        .t-acct::after { content: ''; position: absolute; top: -30px; left: 50%; width: 2px; height: 130px; background: #333; }
+        .t-val { position: absolute; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 1: Accounting Cycle</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. The Equation Balancer</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="scale-balance">
+                    <div class="scale-pan" id="pan-left" style="height:50px;">Asset</div>
+                    <div style="font-size:2rem; padding-bottom:10px;">=</div>
+                    <div class="scale-pan" id="pan-right" style="height:50px; background:#e67e22;">L + E</div>
+                </div>
+                <div class="controls">
+                    <button onclick="addAsset()">Add Asset ($100)</button>
+                    <button onclick="addLiab()">Add Liability ($100)</button>
+                </div>
+                <div class="result-box" id="eq-res">Balanced</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. DEALER Rules</div><div class="card-icon">🧠</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; gap:20px; font-weight:bold;">
+                    <div style="color:#27ae60">DEA (Left)</div>
+                    <div style="color:#2980b9">LER (Right)</div>
+                </div>
+                <div class="controls">
+                    <button onclick="chkRule('exp')">Expense</button>
+                    <button onclick="chkRule('rev')">Revenue</button>
+                    <button onclick="chkRule('div')">Dividend</button>
+                </div>
+                <div class="result-box" id="rule-res">Select Account Type</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. T-Account Visualizer</div><div class="card-icon">T</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="text-align:center; font-weight:bold; margin-bottom:5px;">CASH</div>
+                <div class="t-acct">
+                    <div class="t-val" style="left:10px; top:10px;">1000 (Dr)</div>
+                    <div class="t-val" style="right:10px; top:40px;">200 (Cr)</div>
+                </div>
+                <div class="controls"><button onclick="calcBal()">Calculate Balance</button></div>
+                <div class="result-box" id="t-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Transaction Sorter</div><div class="card-icon">📂</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="trans-txt" style="margin-bottom:10px; font-style:italic;">"Paid Cash for Rent"</div>
+                <div class="controls">
+                    <button onclick="sortTrans(true)">Credit Cash</button>
+                    <button onclick="sortTrans(false)">Debit Cash</button>
+                </div>
+                <div class="result-box" id="sort-res">Choose Wisely</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Asset vs Expense</div><div class="card-icon">🏗️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="avs('machine')">Buy Machine</button>
+                    <button onclick="avs('rent')">Pay Rent</button>
+                </div>
+                <div class="result-box" id="avs-res">Result</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Compound Entry</div><div class="card-icon">🔗</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                    <div style="background:#27ae60; color:white; padding:5px; width:100px;">Dr Equip 200</div>
+                    <div style="font-size:1.5rem;">=</div>
+                    <div style="background:#e74c3c; color:white; padding:5px; width:100px;">Cr Cash 50</div>
+                    <div style="background:#e74c3c; color:white; padding:5px; width:100px;">Cr Note 150</div>
+                </div>
+                <div class="result-box">Total Dr = Total Cr</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Normal Balance</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="nb-acct" style="font-weight:bold; font-size:1.2rem;">Accounts Payable</div>
+                <div class="controls">
+                    <button onclick="chkNB('dr')">Debit</button>
+                    <button onclick="chkNB('cr')">Credit</button>
+                </div>
+                <div class="result-box" id="nb-res">Select Side</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. The Cycle Steps</div><div class="card-icon">🔄</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; gap:5px; align-items:center;">
+                    <div style="padding:5px; border:1px solid #ccc;">1.Analyze</div>➡️
+                    <div style="padding:5px; border:1px solid #ccc;">2.Journal</div>➡️
+                    <div style="padding:5px; border:1px solid #ccc;">3.Post</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Chart of Accounts</div><div class="card-icon">🔢</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <ul style="text-align:left; font-size:0.8rem;">
+                    <li>100s: Assets</li>
+                    <li>200s: Liabilities</li>
+                    <li>300s: Equity</li>
+                    <li>400s: Revenue</li>
+                    <li>500s: Expenses</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Liam's Shoebox</div><div class="card-icon">📦</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:3rem;">🧾</div>
+                <div class="result-box">Source Documents</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Materiality</div><div class="card-icon">📏</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; gap:10px;">
+                    <div style="border:1px solid #ccc; padding:5px;">Stapler ($5)</div>
+                    <div style="border:1px solid #ccc; padding:5px;">Truck ($50k)</div>
+                </div>
+                <div class="result-box">Expense vs Capitalize</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Trial Balance</div><div class="card-icon">📋</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; justify-content:space-between; width:80%;">
+                    <div>Dr Total: <span style="color:#27ae60">1000</span></div>
+                    <div>Cr Total: <span style="color:#27ae60">1000</span></div>
+                </div>
+                <div class="result-box" style="color:#27ae60">Balanced!</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. Balancer
+        let lHeight=50, rHeight=50;
+        function addAsset() { lHeight+=20; updateScale(); }
+        function addLiab() { rHeight+=20; updateScale(); }
+        function updateScale() {
+            document.getElementById('pan-left').style.height = lHeight+"px";
+            document.getElementById('pan-right').style.height = rHeight+"px";
+            const r = document.getElementById('eq-res');
+            if(lHeight===rHeight) { r.innerText="Balanced"; r.style.color="#27ae60"; }
+            else { r.innerText="Unbalanced!"; r.style.color="#e74c3c"; }
+        }
+
+        // 2. Rules
+        function chkRule(t) {
+            const r = document.getElementById('rule-res');
+            if(t==='exp') r.innerText="Expense: DEA (Debit Increase)";
+            if(t==='rev') r.innerText="Revenue: LER (Credit Increase)";
+            if(t==='div') r.innerText="Dividend: DEA (Debit Increase)";
+        }
+
+        // 3. T-Acct
+        function calcBal() {
+            document.getElementById('t-res').innerText = "Balance: 800 (Dr Side)";
+        }
+
+        // 4. Sorter
+        function sortTrans(isCorrect) {
+            const r = document.getElementById('sort-res');
+            if(isCorrect) { r.innerText="Correct! Cash Decreases (Credit)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong. Debit increases Cash."; r.style.color="#e74c3c"; }
+        }
+
+        // 5. Asset vs Exp
+        function avs(t) {
+            const r = document.getElementById('avs-res');
+            if(t==='machine') r.innerText="Asset (Future Benefit)";
+            else r.innerText="Expense (Consumed Now)";
+        }
+
+        // 7. Normal Bal
+        function chkNB(s) {
+            const r = document.getElementById('nb-res');
+            if(s==='cr') { r.innerText="Correct! Liab = Credit Balance"; r.style.color="#27ae60"; }
+            else { r.innerText="Incorrect. Debits decrease Liabilities."; r.style.color="#e74c3c"; }
+        }
+    </script>
+</body>
+</html>

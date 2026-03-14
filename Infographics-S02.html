@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 2: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .flow-diagram { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+        .flow-box { border: 1px solid #333; padding: 10px; border-radius: 5px; background: #fff; width: 60px; text-align: center; }
+        .flow-arrow { font-size: 1.5rem; color: #27ae60; opacity: 0; transition: opacity 0.5s; }
+        .liquidity-scale { width: 100%; height: 20px; background: linear-gradient(to right, #27ae60, #f1c40f, #e74c3c); border-radius: 10px; position: relative; margin: 20px 0; }
+        .marker { width: 10px; height: 10px; background: #fff; border: 2px solid #333; border-radius: 50%; position: absolute; top: 50%; transform: translateY(-50%); transition: left 0.5s; }
+        .calc-row { display: flex; justify-content: space-between; width: 100%; border-bottom: 1px dashed #eee; padding: 5px 0; }
+        .drag-item { padding: 5px 10px; background: #eee; border-radius: 4px; cursor: pointer; margin: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 2: Financial Reporting</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. The Statement Flow</div><div class="card-icon">🌊</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="flow-diagram">
+                    <div class="flow-box" id="fb1">Income<br>Stmt</div>
+                    <div class="flow-arrow" id="fa1">➡️</div>
+                    <div class="flow-box" id="fb2">Retained<br>Earn</div>
+                    <div class="flow-arrow" id="fa2">➡️</div>
+                    <div class="flow-box" id="fb3">Balance<br>Sheet</div>
+                </div>
+                <div class="controls"><button onclick="animateFlow()">Trace Net Income</button></div>
+                <div class="result-box" id="flow-res">Start</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Classify: Assets</div><div class="card-icon">📂</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="asset-name" style="font-weight:bold; margin-bottom:10px;">Factory Machine</div>
+                <div class="controls">
+                    <button onclick="clsAst('curr')">Current</button>
+                    <button onclick="clsAst('non')">Non-Current</button>
+                </div>
+                <div class="result-box" id="cls-res">Select Type</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Multi-Step Calculator</div><div class="card-icon">🧮</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="calc-row"><span>Sales</span><span>$100</span></div>
+                <div class="calc-row"><span>COGS</span><span>($60)</span></div>
+                <div class="calc-row" style="font-weight:bold; color:#27ae60;"><span>Gross Profit</span><span id="gp-val">?</span></div>
+                <div class="controls"><button onclick="calcGP()">Calculate</button></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Liquidity Meter</div><div class="card-icon">💧</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="liquidity-scale"><div class="marker" id="liq-mark" style="left:0%;"></div></div>
+                <div class="controls">
+                    <button onclick="setLiq('cash')">Cash</button>
+                    <button onclick="setLiq('inv')">Inventory</button>
+                    <button onclick="setLiq('bldg')">Building</button>
+                </div>
+                <div class="result-box" id="liq-res">Most Liquid (Left)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Operating vs Non-Operating</div><div class="card-icon">🏭</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="op-item" style="font-weight:bold;">Interest Expense</div>
+                <div class="controls">
+                    <button onclick="clsOp('op')">Operating</button>
+                    <button onclick="clsOp('non')">Non-Operating</button>
+                </div>
+                <div class="result-box" id="op-res">Choose Category</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Current Ratio</div><div class="card-icon">➗</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Assets: 200 | Liab: 100</div>
+                <div style="font-size:2rem; margin:10px 0;" id="cr-val">2.0</div>
+                <div class="controls"><button onclick="updCR()">Add Debt (+50)</button></div>
+                <div class="result-box" id="cr-res">Safe</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Retained Earnings Formula</div><div class="card-icon">🔗</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center;">
+                    <div class="drag-item">Beg RE</div>
+                    <div class="drag-item">+ Net Income</div>
+                    <div class="drag-item">- Div</div>
+                    <div class="drag-item">= End RE</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Snapshot vs Video</div><div class="card-icon">📸</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="sv('bs')">Balance Sheet</button>
+                    <button onclick="sv('is')">Income Stmt</button>
+                </div>
+                <div class="result-box" id="sv-res">Select</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Contra Assets</div><div class="card-icon">📉</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Equipment: $100k</div>
+                <div style="color:red;">Acc. Dep: ($20k)</div>
+                <div style="border-top:1px solid #333; width:100%; margin-top:5px;"></div>
+                <div id="bv-val">Book Value: ?</div>
+                <div class="controls"><button onclick="calcBV()">Calculate Net</button></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Gross Profit %</div><div class="card-icon">📊</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="width:100px; height:100px; background:#eee; border-radius:50%; position:relative; overflow:hidden;">
+                    <div style="width:100%; height:40%; background:#27ae60; position:absolute; bottom:0;"></div>
+                </div>
+                <div class="result-box">GP Margin: 40%</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Liability Check</div><div class="card-icon">🧾</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Unearned Revenue</div>
+                <div class="controls">
+                    <button onclick="chkLiab(true)">Liability</button>
+                    <button onclick="chkLiab(false)">Revenue</button>
+                </div>
+                <div class="result-box" id="liab-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Intangibles</div><div class="card-icon">🧠</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; justify-content:center; gap:10px;">
+                    <div style="font-size:2rem;">©️</div>
+                    <div style="font-size:2rem;">™️</div>
+                </div>
+                <div class="result-box">Non-Physical Assets</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. Flow
+        function animateFlow() {
+            document.getElementById('fa1').style.opacity=1;
+            setTimeout(() => { document.getElementById('fa2').style.opacity=1; }, 500);
+            setTimeout(() => { document.getElementById('flow-res').innerText="Balanced!"; document.getElementById('flow-res').style.color="#27ae60"; }, 1000);
+        }
+
+        // 2. Classify
+        function clsAst(t) {
+            const r = document.getElementById('cls-res');
+            if(t==='non') { r.innerText="Correct (Long Term)"; r.style.color="#27ae60"; }
+            else { r.innerText="Incorrect (> 1 Year)"; r.style.color="#e74c3c"; }
+        }
+
+        // 3. Calc
+        function calcGP() {
+            document.getElementById('gp-val').innerText = "$40";
+        }
+
+        // 4. Liquidity
+        function setLiq(t) {
+            const m = document.getElementById('liq-mark');
+            const r = document.getElementById('liq-res');
+            if(t==='cash') { m.style.left="0%"; r.innerText="Cash (Most Liquid)"; }
+            if(t==='inv') { m.style.left="50%"; r.innerText="Inventory (Medium)"; }
+            if(t==='bldg') { m.style.left="95%"; r.innerText="Building (Illiquid)"; }
+        }
+
+        // 5. Op
+        function clsOp(t) {
+            const r = document.getElementById('op-res');
+            if(t==='non') { r.innerText="Correct! (Financing Cost)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong. Interest is Non-Op."; r.style.color="#e74c3c"; }
+        }
+
+        // 6. CR
+        let liab=100;
+        function updCR() {
+            liab+=50;
+            let cr = 200/liab;
+            document.getElementById('cr-val').innerText = cr.toFixed(2);
+            document.getElementById('cr-res').innerText = cr < 1 ? "Risky!" : "Safe";
+        }
+
+        // 8. SV
+        function sv(t) {
+            const r = document.getElementById('sv-res');
+            if(t==='bs') r.innerText="Snapshot (Position)";
+            else r.innerText="Video (Performance)";
+        }
+
+        // 9. BV
+        function calcBV() {
+            document.getElementById('bv-val').innerText = "Book Value: $80k";
+        }
+
+        // 11. Liab Check
+        function chkLiab(isL) {
+            const r = document.getElementById('liab-res');
+            if(isL) { r.innerText="Correct (We owe service)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong. Not earned yet."; r.style.color="#e74c3c"; }
+        }
+    </script>
+</body>
+</html>

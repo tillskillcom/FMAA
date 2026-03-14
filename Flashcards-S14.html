@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 14 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 14: Capstone (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Accounting Equation", a: "Assets = Liabilities + Equity"},
+            {q: "Normal Balance: Asset", a: "Debit"},
+            {q: "Normal Balance: Liability", a: "Credit"},
+            {q: "Normal Balance: Revenue", a: "Credit"},
+            {q: "Normal Balance: Expense", a: "Debit"},
+            {q: "COGS Formula", a: "Beg Inv + Purchases - End Inv"},
+            {q: "Gross Margin %", a: "(Sales - COGS) / Sales"},
+            {q: "Current Ratio", a: "Current Assets / Current Liabilities"},
+            {q: "Quick Ratio", a: "(Cash + AR + ST Inv) / Current Liabilities"},
+            {q: "Debt-to-Equity", a: "Total Liab / Total Equity"},
+            {q: "Inventory Turnover", a: "COGS / Avg Inventory"},
+            {q: "Receivables Turnover", a: "Credit Sales / Avg AR"},
+            {q: "ROI Formula", a: "Net Income / Invested Capital"},
+            {q: "ROE Formula", a: "Net Income / Avg Equity"},
+            {q: "DuPont Analysis", a: "Margin x Turnover x Leverage"},
+            {q: "Contribution Margin", a: "Sales - Variable Costs"},
+            {q: "Break-Even Units", a: "Fixed Costs / Unit CM"},
+            {q: "Margin of Safety", a: "Actual Sales - Break-Even Sales"},
+            {q: "Variable Cost Behavior", a: "Total changes, Per Unit constant"},
+            {q: "Fixed Cost Behavior", a: "Total constant, Per Unit changes"},
+            {q: "Period Cost", a: "Expensed immediately (SG&A)"},
+            {q: "Product Cost", a: "Capitalized in Inventory (DM, DL, OH)"},
+            {q: "Predetermined OH Rate", a: "Est OH / Est Activity"},
+            {q: "Underapplied Overhead", a: "Actual > Applied (Debit COGS)"},
+            {q: "Price Variance", a: "(AP - SP) x AQ"},
+            {q: "Usage Variance", a: "(AQ - SQ) x SP"},
+            {q: "Depreciation: Straight Line", a: "(Cost - Salvage) / Life"},
+            {q: "Depreciation: Double Declining", a: "Book Value x (2/Life)"},
+            {q: "Indirect Method Start", a: "Net Income"},
+            {q: "Indirect: Dep Adjustment", a: "Add back"},
+            {q: "Indirect: Asset Increase", a: "Subtract"},
+            {q: "Indirect: Liab Increase", a: "Add"},
+            {q: "Free Cash Flow", a: "Operating Cash Flow - CapEx"},
+            {q: "Bond Discount", a: "Market Rate > Coupon Rate"},
+            {q: "Bond Premium", a: "Market Rate < Coupon Rate"},
+            {q: "Treasury Stock", a: "Contra-Equity (Debit Balance)"},
+            {q: "Retained Earnings End", a: "Beg RE + NI - Dividends"},
+            {q: "Revenue Recognition", a: "When performance obligation satisfied"},
+            {q: "Matching Principle", a: "Expense recorded in same period as revenue"},
+            {q: "LIFO", a: "Last-In, First-Out (Tax savings in inflation)"},
+            {q: "FIFO", a: "First-In, First-Out (Higher NI in inflation)"},
+            {q: "Segregation of Duties", a: "Auth, Recording, Custody"},
+            {q: "Fraud Triangle", a: "Pressure, Opportunity, Rationalization"},
+            {q: "IMA: Competence", a: "Skills and Laws"},
+            {q: "IMA: Confidentiality", a: "Keep secrets"},
+            {q: "IMA: Integrity", a: "Conflict of Interest"},
+            {q: "IMA: Credibility", a: "Fair Reporting"},
+            {q: "Sunk Cost", a: "Past cost, irrelevant to decision"},
+            {q: "Opportunity Cost", a: "Benefit foregone by choosing alternative"},
+            {q: "Master Budget Order", a: "Sales -> Production -> Materials/Labor -> Cash"}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

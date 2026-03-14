@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 14: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=number] { width: 60px; padding: 5px; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .calc-row { display: flex; justify-content: space-between; width: 100%; font-size: 0.8rem; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 14: Capstone</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. Break-Even Calc</div><div class="card-icon">🧮</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="calc-row"><span>Fixed Costs:</span><input type="number" id="fc" value="1000"></div>
+                <div class="calc-row"><span>Price:</span><input type="number" id="p" value="10"></div>
+                <div class="calc-row"><span>Var Cost:</span><input type="number" id="vc" value="5"></div>
+                <div class="controls"><button onclick="calcBE()">Calculate</button></div>
+                <div class="result-box" id="be-res">Units: ?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Quick Ratio Calc</div><div class="card-icon">⚡</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="calc-row"><span>Cash+AR:</span><input type="number" id="qr-num" value="500"></div>
+                <div class="calc-row"><span>Cur Liab:</span><input type="number" id="qr-den" value="250"></div>
+                <div class="controls"><button onclick="calcQR()">Calculate</button></div>
+                <div class="result-box" id="qr-res">Ratio: ?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. ROE Calculator</div><div class="card-icon">📈</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="calc-row"><span>Net Income:</span><input type="number" id="ni" value="100"></div>
+                <div class="calc-row"><span>Avg Equity:</span><input type="number" id="eq" value="500"></div>
+                <div class="controls"><button onclick="calcROE()">Calculate</button></div>
+                <div class="result-box" id="roe-res">ROE: ?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Cost of Goods Sold</div><div class="card-icon">📦</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Beg + Purch - End</div>
+                <div class="result-box">Matches Revenue</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Cash Flow Rule</div><div class="card-icon">💸</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Asset Up = Cash Down</div>
+                <div class="result-box" style="color:#e74c3c;">Subtract</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Accounting Equation</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:1.5rem;">A = L + E</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Price Variance</div><div class="card-icon">💲</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>(AP - SP) x AQ</div>
+                <div class="result-box">Did we pay too much?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Ethics (CCIC)</div><div class="card-icon">🧭</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <ul style="text-align:left; font-size:0.8rem;">
+                    <li>Competence</li><li>Confidentiality</li><li>Integrity</li><li>Credibility</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Asset Lifecycle</div><div class="card-icon">♻️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.7rem;">Buy -> Depreciate -> Impair -> Sell</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. FIFO vs LIFO</div><div class="card-icon">🔄</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Inflation: LIFO = Lower Tax</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Contribution Margin</div><div class="card-icon">➕</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Sales - Var Costs</div>
+                <div class="result-box">Covers Fixed Costs</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Good Luck!</div><div class="card-icon">🎓</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:1.5rem; color:#27ae60;">You got this.</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        function calcBE() {
+            let fc = parseFloat(document.getElementById('fc').value);
+            let p = parseFloat(document.getElementById('p').value);
+            let vc = parseFloat(document.getElementById('vc').value);
+            let be = fc / (p - vc);
+            document.getElementById('be-res').innerText = "Units: " + be.toFixed(0);
+        }
+        function calcQR() {
+            let n = parseFloat(document.getElementById('qr-num').value);
+            let d = parseFloat(document.getElementById('qr-den').value);
+            let r = n / d;
+            document.getElementById('qr-res').innerText = "Ratio: " + r.toFixed(2);
+        }
+        function calcROE() {
+            let n = parseFloat(document.getElementById('ni').value);
+            let e = parseFloat(document.getElementById('eq').value);
+            let r = (n / e) * 100;
+            document.getElementById('roe-res').innerText = "ROE: " + r.toFixed(1) + "%";
+        }
+    </script>
+</body>
+</html>

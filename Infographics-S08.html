@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 8: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=range] { width: 100%; cursor: pointer; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .step-vis { display: flex; gap: 2px; }
+        .step-vis div { width: 25px; height: 25px; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; cursor: pointer; }
+        .step-vis div.active { background: #27ae60; color: white; }
+        .aging-buckets { display: flex; gap: 5px; align-items: flex-end; height: 100px; }
+        .bucket { width: 30px; background: #3498db; transition: height 0.5s; position: relative; }
+        .bucket span { position: absolute; bottom: -20px; font-size: 0.6rem; left: 0; width: 100%; text-align: center; }
+        .nrv-bar { width: 100%; height: 30px; background: #27ae60; position: relative; }
+        .allow-bar { height: 100%; background: #e74c3c; width: 10%; right: 0; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 8: Receivables</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. The 5 Steps of Revenue</div><div class="card-icon">🖐️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="step-vis">
+                    <div id="s1" onclick="showStep(1)">1</div>
+                    <div id="s2" onclick="showStep(2)">2</div>
+                    <div id="s3" onclick="showStep(3)">3</div>
+                    <div id="s4" onclick="showStep(4)">4</div>
+                    <div id="s5" onclick="showStep(5)">5</div>
+                </div>
+                <div class="result-box" id="step-res">Select Step</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Net Realizable Value</div><div class="card-icon">💰</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="nrv-bar"><div class="allow-bar" id="al-bar"></div></div>
+                <div class="controls">
+                    <label>Allowance Est (%):</label>
+                    <input type="range" min="0" max="50" value="10" oninput="updNRV(this.value)">
+                </div>
+                <div class="result-box" id="nrv-res">NRV: 90%</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Aging Schedule</div><div class="card-icon">📊</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="aging-buckets">
+                    <div class="bucket" style="height:80%;"><span>0-30</span></div>
+                    <div class="bucket" style="height:40%;"><span>31-90</span></div>
+                    <div class="bucket" style="height:10%; background:#e74c3c;"><span>>90</span></div>
+                </div>
+                <div class="result-box">Old Debt = High Risk</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Write-Off Impact</div><div class="card-icon">📉</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Assets: AR - Allowance</div>
+                <div class="controls"><button onclick="writeOff()">Write Off $500</button></div>
+                <div class="result-box" id="wo-res">Net Assets Unchanged</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Credit Terms (2/10, n/30)</div><div class="card-icon">🗓️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="payDay(5)">Pay Day 5</button>
+                    <button onclick="payDay(25)">Pay Day 25</button>
+                </div>
+                <div class="result-box" id="disc-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Point in Time vs Over Time</div><div class="card-icon">⏳</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="revType('coffee')">Coffee</button>
+                    <button onclick="revType('gym')">Gym Membership</button>
+                </div>
+                <div class="result-box" id="rev-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Contra Revenue</div><div class="card-icon">↩️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; gap:5px;">
+                    <div style="background:#eee; padding:5px;">Sales $100</div>
+                    <div style="background:#e74c3c; padding:5px; color:white;">Returns ($10)</div>
+                </div>
+                <div class="result-box">Net Sales: $90</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. DSO Calculator</div><div class="card-icon">📅</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Turnover: 10</div>
+                <div style="font-size:2rem;">36.5 Days</div>
+                <div class="result-box">Avg Collection Period</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Channel Stuffing</div><div class="card-icon">📦</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem;">🚫</div>
+                <div class="result-box">Fake Revenue (Fraud)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Factoring</div><div class="card-icon">💸</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Sell AR for Cash</div>
+                <div class="controls"><button onclick="alert('Cash Received - Fees')">Factor it</button></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Unearned Revenue</div><div class="card-icon">🧾</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-weight:bold; color:#e74c3c;">Liability</div>
+                <div class="result-box">We owe the service</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Matching Principle</div><div class="card-icon">🧩</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; gap:5px;">
+                    <div style="background:#27ae60; color:white; padding:5px;">Rev (Jan)</div>
+                    <div style="background:#e74c3c; color:white; padding:5px;">Bad Debt (Jan)</div>
+                </div>
+                <div class="result-box">Match Exp to Rev Period</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. Steps
+        function showStep(n) {
+            for(let i=1; i<=5; i++) document.getElementById('s'+i).classList.remove('active');
+            document.getElementById('s'+n).classList.add('active');
+            const texts = ["Contract", "Obligations", "Price", "Allocate", "Recognize"];
+            document.getElementById('step-res').innerText = texts[n-1];
+        }
+
+        // 2. NRV
+        function updNRV(v) {
+            document.getElementById('al-bar').style.width = v + "%";
+            document.getElementById('nrv-res').innerText = "NRV: " + (100-v) + "%";
+        }
+
+        // 4. Write Off
+        function writeOff() {
+            document.getElementById('wo-res').innerText = "Asset ↓ Contra ↓ = Net 0";
+            document.getElementById('wo-res').style.color = "#27ae60";
+        }
+
+        // 5. Terms
+        function payDay(d) {
+            const r = document.getElementById('disc-res');
+            if(d <= 10) { r.innerText="Discount Taken (2%)"; r.style.color="#27ae60"; }
+            else { r.innerText="Full Amount Due"; r.style.color="#e74c3c"; }
+        }
+
+        // 6. Rev Type
+        function revType(t) {
+            const r = document.getElementById('rev-res');
+            if(t==='coffee') r.innerText="Point in Time";
+            else r.innerText="Over Time";
+        }
+    </script>
+</body>
+</html>

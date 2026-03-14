@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 0: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=range] { width: 100%; cursor: pointer; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .bar-chart { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+        .bar-container { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+        .bar { height: 15px; background: #3498db; border-radius: 8px; transition: width 0.5s; }
+        .scale-box { width: 100%; height: 30px; background: #ddd; border-radius: 15px; position: relative; overflow: hidden; }
+        .scale-fill { height: 100%; background: #e74c3c; width: 0%; transition: width 0.3s, background 0.3s; }
+        .char-card { text-align: center; border: 1px solid #eee; padding: 10px; border-radius: 8px; width: 80px; cursor: pointer; }
+        .char-card.active { border-color: #27ae60; background: #e8f8f5; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 0: Introduction</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. Exam Weightage</div><div class="card-icon">📊</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="bar-chart">
+                    <div class="bar-container"><div style="width:30px">Acc</div><div class="bar" style="width:10%" id="b1"></div><span id="t1"></span></div>
+                    <div class="bar-container"><div style="width:30px">Fin</div><div class="bar" style="width:10%" id="b2"></div><span id="t2"></span></div>
+                    <div class="bar-container"><div style="width:30px">Plan</div><div class="bar" style="width:10%" id="b3"></div><span id="t3"></span></div>
+                    <div class="bar-container"><div style="width:30px">Cost</div><div class="bar" style="width:10%" id="b4"></div><span id="t4"></span></div>
+                    <div class="bar-container"><div style="width:30px">Eth</div><div class="bar" style="width:10%" id="b5"></div><span id="t5"></span></div>
+                </div>
+                <div class="controls"><button onclick="showWeights()">Reveal Weights</button></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Passing Score</div><div class="card-icon">🎯</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="scale-box"><div class="scale-fill" id="scoreBar"></div></div>
+                <div style="margin-top:10px; font-size:1.5rem;" id="scoreVal">0</div>
+                <div class="controls">
+                    <input type="range" min="0" max="500" value="0" oninput="updScore(this.value)">
+                </div>
+                <div class="result-box" id="passFail">Fail</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Urban Wheels Team</div><div class="card-icon">👥</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; gap:10px;">
+                    <div class="char-card" onclick="selChar('liam')">👷‍♂️<br>Liam</div>
+                    <div class="char-card" onclick="selChar('sophia')">👩‍💼<br>Sophia</div>
+                    <div class="char-card" onclick="selChar('marcus')">🕵️‍♂️<br>Marcus</div>
+                </div>
+                <div class="result-box" id="charDesc">Select a Character</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Accounting Equation</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:1.2rem;">Assets = <span style="color:#e74c3c">Liabilities</span> + <span style="color:#27ae60">Equity</span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px; height:100px; margin-top:10px;">
+                    <div style="width:40px; background:#3498db; height:80px;"></div>
+                    <div style="font-size:2rem;">=</div>
+                    <div style="width:40px; background:#e74c3c; height:50px;" id="liab-box"></div>
+                    <div style="font-size:1rem;">+</div>
+                    <div style="width:40px; background:#27ae60; height:30px;" id="eq-box"></div>
+                </div>
+                <div class="controls"><button onclick="balEq()">Balance It</button></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Study Planner</div><div class="card-icon">📅</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Sessions: 26</div>
+                <div>Hours/Session: <input type="number" id="hrsInput" value="3" style="width:40px;"></div>
+                <div class="controls"><button onclick="calcHours()">Calculate Total</button></div>
+                <div class="result-box" id="studyRes">Total: ? Hours</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. FMAA vs CMA</div><div class="card-icon">🆚</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; justify-content:space-between; width:100%;">
+                    <div style="text-align:center;"><strong>FMAA</strong><br>Foundational<br>Tactical<br>1 Exam</div>
+                    <div style="border-left:1px solid #ddd;"></div>
+                    <div style="text-align:center;"><strong>CMA</strong><br>Strategic<br>Leadership<br>2 Exams</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Exam Format</div><div class="card-icon">📝</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:2px; width:100%;">
+                    <div id="dotGrid" style="display:contents;"></div>
+                </div>
+                <div class="result-box">80 MCQs</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Ethics (IMA)</div><div class="card-icon">🧭</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="eth-word" style="font-size:1.5rem; font-weight:bold; color:#2c3e50;">?</div>
+                <div class="controls"><button onclick="cycleEthics()">Next Principle</button></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Financial Statements</div><div class="card-icon">📑</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="showStmt('bs')">Balance Sheet</button>
+                    <button onclick="showStmt('is')">Income Statement</button>
+                </div>
+                <div class="result-box" id="stmtRes">Select Report</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Cost Behavior</div><div class="card-icon">📈</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="position:relative; width:100px; height:100px; border-left:2px solid black; border-bottom:2px solid black;">
+                    <div style="position:absolute; bottom:0; left:0; width:100%; height:2px; background:red; transform-origin:left; transform:rotate(-45deg);" id="costLine"></div>
+                </div>
+                <div class="controls">
+                    <button onclick="costType('fix')">Fixed</button>
+                    <button onclick="costType('var')">Variable</button>
+                </div>
+                <div class="result-box" id="costRes">Select Type</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Stakeholders</div><div class="card-icon">🤝</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="sh-grid" style="display:flex; flex-wrap:wrap; gap:5px; justify-content:center;">
+                    <div class="char-card">Investors</div>
+                    <div class="char-card">Customers</div>
+                    <div class="char-card">Employees</div>
+                </div>
+                <div class="result-box">All impact Urban Wheels</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. The "Why"</div><div class="card-icon">🚀</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <ul style="text-align:left; font-size:0.9rem;">
+                    <li>✅ Prove Competence</li>
+                    <li>✅ Career Growth</li>
+                    <li>✅ Global Recognition</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. Weights
+        function showWeights() {
+            document.getElementById('b1').style.width='25%'; document.getElementById('t1').innerText='25%';
+            document.getElementById('b2').style.width='25%'; document.getElementById('t2').innerText='25%';
+            document.getElementById('b3').style.width='20%'; document.getElementById('t3').innerText='20%';
+            document.getElementById('b4').style.width='20%'; document.getElementById('t4').innerText='20%';
+            document.getElementById('b5').style.width='10%'; document.getElementById('t5').innerText='10%';
+        }
+
+        // 2. Score
+        function updScore(v) {
+            document.getElementById('scoreVal').innerText = v;
+            const bar = document.getElementById('scoreBar');
+            bar.style.width = (v/500)*100 + "%";
+            const pf = document.getElementById('passFail');
+            if(v >= 360) { pf.innerText="PASS"; pf.style.color="#27ae60"; bar.style.background="#27ae60"; }
+            else { pf.innerText="FAIL"; pf.style.color="#e74c3c"; bar.style.background="#e74c3c"; }
+        }
+
+        // 3. Characters
+        function selChar(c) {
+            const d = document.getElementById('charDesc');
+            if(c==='liam') d.innerText = "Liam: Engineering Genius, Accounting Novice.";
+            if(c==='sophia') d.innerText = "Sophia: The Accountant & Bridge.";
+            if(c==='marcus') d.innerText = "Marcus: The Investor & Enforcer.";
+        }
+
+        // 4. Equation
+        function balEq() {
+            // Just a visual reset
+            document.getElementById('liab-box').style.height="50px";
+            document.getElementById('eq-box').style.height="30px";
+            alert("Assets (80) = Liab (50) + Equity (30)");
+        }
+
+        // 5. Planner
+        function calcHours() {
+            const h = document.getElementById('hrsInput').value;
+            document.getElementById('studyRes').innerText = "Total: " + (26 * h) + " Hours";
+        }
+
+        // 7. Exam Dots
+        const dg = document.getElementById('dotGrid');
+        for(let i=0; i<80; i++){
+            let d = document.createElement('div');
+            d.style.width="5px"; d.style.height="5px"; d.style.background="#bdc3c7"; d.style.borderRadius="50%";
+            dg.appendChild(d);
+        }
+
+        // 8. Ethics
+        const eth = ["Competence", "Confidentiality", "Integrity", "Credibility"];
+        let ethIdx = 0;
+        function cycleEthics() {
+            document.getElementById('eth-word').innerText = eth[ethIdx];
+            ethIdx = (ethIdx+1)%eth.length;
+        }
+
+        // 9. Statements
+        function showStmt(t) {
+            const r = document.getElementById('stmtRes');
+            if(t==='bs') r.innerText = "Snapshot (Position)";
+            else r.innerText = "Video (Performance)";
+        }
+
+        // 10. Cost
+        function costType(t) {
+            const l = document.getElementById('costLine');
+            const r = document.getElementById('costRes');
+            if(t==='fix') { l.style.transform="rotate(0deg)"; l.style.bottom="50px"; r.innerText="Fixed (Flat)"; }
+            else { l.style.transform="rotate(-45deg)"; l.style.bottom="0"; r.innerText="Variable (Sloped)"; }
+        }
+    </script>
+</body>
+</html>

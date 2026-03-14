@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 10 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 10: Fixed Assets (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Property, Plant, and Equipment (PP&E)", a: "Tangible, long-term assets used in operations."},
+            {q: "Capitalization", a: "Recording a cost as an Asset on the Balance Sheet."},
+            {q: "Revenue Expenditure", a: "Cost expensed immediately (e.g., repairs, maintenance)."},
+            {q: "Capital Expenditure", a: "Cost added to asset (e.g., improvements extending life)."},
+            {q: "Depreciation", a: "Systematic allocation of asset cost over useful life."},
+            {q: "Salvage Value", a: "Estimated value of asset at the end of its life."},
+            {q: "Depreciable Base", a: "Cost - Salvage Value."},
+            {q: "Book Value", a: "Cost - Accumulated Depreciation."},
+            {q: "Straight-Line Method", a: "(Cost - Salvage) / Useful Life."},
+            {q: "Double-Declining Balance Method", a: "Book Value x (2 / Useful Life)."},
+            {q: "Units of Production Method", a: "(Cost - Salvage) / Total Units."},
+            {q: "Accumulated Depreciation", a: "Contra-Asset account tracking total depreciation."},
+            {q: "Impairment", a: "Permanent decline in fair value below book value."},
+            {q: "Impairment Test (Recoverability)", a: "Is Book Value > Future Undiscounted Cash Flows?"},
+            {q: "Gain on Disposal", a: "Cash Received > Book Value (Credit balance)."},
+            {q: "Loss on Disposal", a: "Cash Received < Book Value (Debit balance)."},
+            {q: "Land", a: "Tangible asset that is NEVER depreciated."},
+            {q: "Land Improvements", a: "Depreciable assets like fences and parking lots."},
+            {q: "Intangible Assets", a: "Assets with no physical substance (Patents, Goodwill)."},
+            {q: "Amortization", a: "Allocation of cost for Intangible Assets."},
+            {q: "Goodwill", a: "Excess of purchase price over fair value of net assets."},
+            {q: "Depletion", a: "Allocation of cost for Natural Resources."},
+            {q: "R&D Costs", a: "Expensed as incurred (US GAAP)."},
+            {q: "Matching Principle", a: "Expense asset cost in periods where it generates revenue."},
+            {q: "Asset Turnover Ratio", a: "Net Sales / Average Total Assets."},
+            {q: "Return on Assets (ROA)", a: "Net Income / Average Total Assets."},
+            {q: "Modified Accelerated Cost Recovery System (MACRS)", a: "Depreciation method for US Tax."},
+            {q: "Useful Life", a: "Period asset is expected to be usable."},
+            {q: "Obsolescence", a: "Asset becoming out of date (Technical or Economic)."},
+            {q: "Ordinary Repairs", a: "Maintain efficiency (Expense)."},
+            {q: "Extraordinary Repairs", a: "Extend life/Increase capacity (Capitalize)."},
+            {q: "Cost of Asset", a: "Purchase Price + Freight + Install + Testing."},
+            {q: "Training Costs", a: "Expensed (Not part of asset cost)."},
+            {q: "Lump-Sum Purchase", a: "Allocating cost of multiple assets based on relative fair values."},
+            {q: "Goodwill Impairment", a: "Tested annually, not amortized."},
+            {q: "Patent", a: "Exclusive right to manufacture/sell (Amortized)."},
+            {q: "Trademark", a: "Symbol/Name (Indefinite life -> No Amortization)."},
+            {q: "Copyright", a: "Right to art/music (Amortized)."},
+            {q: "Partial Year Depreciation", a: "Prorating expense if bought mid-year."},
+            {q: "Change in Estimate", a: "Adjusting depreciation for future years (Prospective)."},
+            {q: "Fixed Asset Turnover", a: "Net Sales / Average Net Fixed Assets."},
+            {q: "Physical Control of Assets", a: "Tagging, Tracking, Auditing."},
+            {q: "Authorization of Disposal", a: "Preventing theft during sale of old assets."},
+            {q: "Loss on Impairment Entry", a: "Dr Impairment Loss / Cr Asset (or Accum Dep)."},
+            {q: "Fully Depreciated Asset", a: "Book Value = Salvage Value. No more expense recorded."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

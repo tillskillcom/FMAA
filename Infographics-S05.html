@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 5: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=range] { width: 100%; cursor: pointer; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .cvp-chart-container { width: 100%; height: 150px; border-left: 2px solid #333; border-bottom: 2px solid #333; position: relative; overflow: hidden; }
+        .line-fc { position: absolute; width: 100%; height: 2px; background: red; top: 80px; }
+        .line-tr { position: absolute; bottom: 0; left: 0; width: 100%; height: 200px; border-top: 2px solid green; transform-origin: bottom left; transform: rotate(-45deg); }
+        .dot-bep { width: 10px; height: 10px; background: black; border-radius: 50%; position: absolute; }
+        .bucket-container { position: relative; width: 80px; height: 100px; border: 3px solid #333; border-top: none; }
+        .bucket-fill { position: absolute; bottom: 0; left: 0; width: 100%; background: #3498db; transition: height 0.5s; }
+        .gauge { width: 100%; height: 20px; background: linear-gradient(to right, red, yellow, green); border-radius: 10px; position: relative; }
+        .gauge-marker { width: 4px; height: 26px; background: black; position: absolute; top: -3px; left: 50%; transition: left 0.3s; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 5: CVP Analysis</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. Break-Even Simulator</div><div class="card-icon">📉</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="cvp-chart-container">
+                    <div id="fc-line" class="line-fc"></div>
+                    <div id="tr-line" class="line-tr"></div>
+                    <div id="bep-dot" class="dot-bep" style="left:50%; top:80px;"></div>
+                </div>
+                <div class="controls">
+                    <label>Fixed Costs (Move Line)</label>
+                    <input type="range" min="10" max="140" value="80" oninput="updBEP(this.value)">
+                </div>
+                <div class="result-box" id="bep-res">BEP: 200 Units</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Fixed Cost Bucket</div><div class="card-icon">🪣</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="bucket-container">
+                    <div class="bucket-fill" id="fill" style="height:10%"></div>
+                    <div style="position:absolute; width:100%; text-align:center; top:50%;">Fixed</div>
+                </div>
+                <div class="controls"><button onclick="addSale()">Sell 1 Unit (+$800 CM)</button></div>
+                <div class="result-box" id="bucket-res">Loss Zone</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Margin of Safety</div><div class="card-icon">🛡️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="gauge"><div class="gauge-marker" id="mos-mark"></div></div>
+                <div class="controls">
+                    <label>Actual Sales</label>
+                    <input type="range" min="0" max="400" value="200" oninput="updMoS(this.value)">
+                </div>
+                <div class="result-box" id="mos-res">At Break Even</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Contribution Margin</div><div class="card-icon">💰</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; flex-direction:column; width:100%; gap:5px;">
+                    <div style="background:#27ae60; color:white; padding:5px;">Price: $2000</div>
+                    <div style="background:#e74c3c; color:white; padding:5px;">- VC: $1200</div>
+                    <div style="background:#f1c40f; color:black; padding:5px; font-weight:bold;">= CM: $800</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Operating Leverage</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="lev('high')">High Fixed (Robot)</button>
+                    <button onclick="lev('low')">Low Fixed (Manual)</button>
+                </div>
+                <div class="result-box" id="lev-res">Select Structure</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Target Profit Calc</div><div class="card-icon">🎯</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Fixed: $160k | CM: $800</div>
+                <div>Target: <input type="number" id="targ" value="40000" style="width:80px;"></div>
+                <div class="controls"><button onclick="calcTarg()">Calculate Units</button></div>
+                <div class="result-box" id="targ-res">Units: ?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. CM Ratio</div><div class="card-icon">％</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="width:100px; height:100px; background:#ddd; border-radius:50%; overflow:hidden; position:relative;">
+                    <div style="position:absolute; bottom:0; width:100%; height:40%; background:#f1c40f;"></div>
+                </div>
+                <div class="result-box">40% of Sales is CM</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Shut Down Point</div><div class="card-icon">🛑</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="sd-txt">Price ($10) > VC ($8)</div>
+                <div class="controls"><button onclick="checkSD()">Should we close?</button></div>
+                <div class="result-box" id="sd-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Indifference Point</div><div class="card-icon">🤝</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Option A: Low Fix, High Var</div>
+                <div style="font-size:0.8rem;">Option B: High Fix, Low Var</div>
+                <div class="result-box">Point where Cost A = Cost B</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Sales Mix</div><div class="card-icon">🍹</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; justify-content:center; gap:10px;">
+                    <div style="padding:10px; border:1px solid #ccc;">Scooter ($800)</div>
+                    <div style="padding:10px; border:1px solid #ccc;">Helmet ($20)</div>
+                </div>
+                <div class="result-box">Average CM drops if we sell more helmets</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. CVP Equation</div><div class="card-icon">🟰</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Profit = (P x Q) - (V x Q) - F</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Sensitivity</div><div class="card-icon">🌡️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>If Price drops 10%...</div>
+                <div class="result-box" style="color:red;">BEP increases significantly!</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. BEP Sim
+        function updBEP(v) {
+            // v is height of FC line (inverted logic for css top)
+            document.getElementById('fc-line').style.top = v + "px";
+            // intersection moves right as FC goes down (v increases in top px)
+            // Visual approx
+            let left = (v / 150) * 100;
+            document.getElementById('bep-dot').style.left = left + "%";
+            document.getElementById('bep-dot').style.top = v + "px";
+            
+            // Higher v (lower on screen) = Higher Cost? No, v is px from top. 
+            // 10 = High Cost (Top). 140 = Low Cost (Bottom).
+            // Actually, chart y-axis: 0 at bottom. 
+            // So small v (10px) = High Cost. Large v (140px) = Low Cost.
+            // High Cost = High BEP (Right).
+            // Logic: v=10 (High FC) -> BEP Right. v=140 (Low FC) -> BEP Left.
+             document.getElementById('bep-dot').style.left = (150-v)/1.5 + "%";
+        }
+
+        // 2. Bucket
+        let fill = 10;
+        function addSale() {
+            fill += 20;
+            if(fill > 100) fill = 100;
+            document.getElementById('fill').style.height = fill + "%";
+            if(fill >= 100) { document.getElementById('bucket-res').innerText="PROFIT ZONE!"; document.getElementById('bucket-res').style.color="#27ae60"; }
+        }
+
+        // 3. MoS
+        function updMoS(v) {
+            let p = (v/400)*100;
+            document.getElementById('mos-mark').style.left = p + "%";
+            let r = document.getElementById('mos-res');
+            if(v > 200) { r.innerText="Safe (Profit)"; r.style.color="#27ae60"; }
+            else if(v < 200) { r.innerText="Danger (Loss)"; r.style.color="#e74c3c"; }
+            else { r.innerText="Break Even"; r.style.color="#333"; }
+        }
+
+        // 5. Leverage
+        function lev(t) {
+            const r = document.getElementById('lev-res');
+            if(t==='high') r.innerText="Risky but high reward";
+            else r.innerText="Safe but low reward";
+        }
+
+        // 6. Target
+        function calcTarg() {
+            let t = parseInt(document.getElementById('targ').value);
+            let u = (160000 + t) / 800;
+            document.getElementById('targ-res').innerText = "Units: " + u;
+        }
+
+        // 8. Shut Down
+        function checkSD() {
+            document.getElementById('sd-res').innerText = "Keep Open (Covering some FC)";
+            document.getElementById('sd-res').style.color = "#27ae60";
+        }
+    </script>
+</body>
+</html>

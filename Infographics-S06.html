@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 6: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=number] { width: 60px; padding: 5px; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .bridge-module { display: flex; justify-content: space-between; width: 100%; align-items: center; font-size: 0.7rem; }
+        .bridge-col { background: #eee; padding: 10px; border-radius: 5px; text-align: center; width: 30%; }
+        .calc-row { display: flex; justify-content: space-between; width: 100%; margin-bottom: 5px; }
+        .resp-btn { padding: 5px; border: 1px solid #ccc; cursor: pointer; background: white; margin: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 6: Variance Analysis</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. The Flexible Budget Bridge</div><div class="card-icon">🌉</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="bridge-module">
+                    <div class="bridge-col">Actual<br>AQ x AP</div>
+                    <div style="font-size:1.2rem;">↔</div>
+                    <div class="bridge-col">Flexible<br>AQ x SP</div>
+                    <div style="font-size:1.2rem;">↔</div>
+                    <div class="bridge-col">Static<br>SQ x SP</div>
+                </div>
+                <div class="result-box" style="font-size:0.7rem;">
+                    Left Gap: Flex Var (Performance)<br>
+                    Right Gap: Sales Vol Var (Volume)
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Price Variance Calc</div><div class="card-icon">💲</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="calc-row"><label>Actual Price:</label><input type="number" id="ap" value="520"></div>
+                <div class="calc-row"><label>Std Price:</label><input type="number" id="sp" value="500"></div>
+                <div class="calc-row"><label>Actual Qty:</label><input type="number" id="aq" value="800"></div>
+                <div class="controls"><button onclick="calcPriceVar()">Calculate</button></div>
+                <div class="result-box" id="pv-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Usage Variance Calc</div><div class="card-icon">🔨</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="calc-row"><label>Actual Qty:</label><input type="number" id="aq2" value="1800"></div>
+                <div class="calc-row"><label>Std Qty:</label><input type="number" id="sq" value="1600"></div>
+                <div class="calc-row"><label>Std Price:</label><input type="number" id="sp2" value="20"></div>
+                <div class="controls"><button onclick="calcUsageVar()">Calculate</button></div>
+                <div class="result-box" id="uv-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Responsibility Map</div><div class="card-icon">👥</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="var-type" style="font-weight:bold; margin-bottom:10px;">Material Price Variance</div>
+                <div class="controls">
+                    <button class="resp-btn" onclick="chkResp('purch')">Purchasing Mgr</button>
+                    <button class="resp-btn" onclick="chkResp('prod')">Production Mgr</button>
+                </div>
+                <div class="result-box" id="resp-res">Who is responsible?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Favorable vs Unfavorable</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="margin-bottom:10px;">Actual Cost ($100) > Std Cost ($90)</div>
+                <div class="controls">
+                    <button onclick="chkFav('F')">Favorable</button>
+                    <button onclick="chkFav('U')">Unfavorable</button>
+                </div>
+                <div class="result-box" id="fav-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Static vs Flex Logic</div><div class="card-icon">🤔</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Budgeted for 1000 units. Sold 800.</div>
+                <div class="controls"><button onclick="showStatic()">Compare to 1000 Budget</button><button onclick="showFlex()">Compare to 800 Budget</button></div>
+                <div class="result-box" id="logic-res">Which is fair?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Sales Volume Variance</div><div class="card-icon">📉</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; justify-content:center; gap:10px;">
+                    <div style="background:#e74c3c; color:white; padding:10px; border-radius:50%;">Static</div>
+                    <div style="font-size:1.5rem;">vs</div>
+                    <div style="background:#27ae60; color:white; padding:10px; border-radius:50%;">Flex</div>
+                </div>
+                <div class="result-box">Difference = Lost Volume</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Trade-Offs</div><div class="card-icon">🔄</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Buy cheap material (Price F)</div>
+                <div style="font-size:1.5rem;">⬇️</div>
+                <div style="font-size:0.8rem;">More scrap/waste (Usage U)</div>
+                <div class="result-box">Interconnected!</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Standard Cost Card</div><div class="card-icon">📋</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <ul style="text-align:left; font-size:0.8rem;">
+                    <li>DM: 2 lbs @ $5</li>
+                    <li>DL: 1 hr @ $20</li>
+                    <li>MOH: $10</li>
+                    <li><strong>Total Std Cost: $40</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Management by Exception</div><div class="card-icon">🔍</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; gap:5px;">
+                    <div style="background:#eee; padding:5px; color:#ccc;">$10 Var</div>
+                    <div style="background:#e74c3c; padding:5px; color:white; font-weight:bold;">$5000 Var</div>
+                </div>
+                <div class="result-box">Investigate the Big One</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Rate vs Efficiency</div><div class="card-icon">⚙️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="le('rate')">Rate</button>
+                    <button onclick="le('eff')">Efficiency</button>
+                </div>
+                <div class="result-box" id="le-res">Labor variance types</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Continuous Improvement</div><div class="card-icon">🚀</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem;">📉</div>
+                <div class="result-box">Variances should shrink</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 2. Price Var
+        function calcPriceVar() {
+            let ap = parseFloat(document.getElementById('ap').value);
+            let sp = parseFloat(document.getElementById('sp').value);
+            let aq = parseFloat(document.getElementById('aq').value);
+            let v = (ap - sp) * aq;
+            let type = v > 0 ? "Unfavorable" : "Favorable";
+            let color = v > 0 ? "#e74c3c" : "#27ae60";
+            document.getElementById('pv-res').innerText = "$" + Math.abs(v) + " (" + type + ")";
+            document.getElementById('pv-res').style.color = color;
+        }
+
+        // 3. Usage Var
+        function calcUsageVar() {
+            let aq = parseFloat(document.getElementById('aq2').value);
+            let sq = parseFloat(document.getElementById('sq').value);
+            let sp = parseFloat(document.getElementById('sp2').value);
+            let v = (aq - sq) * sp;
+            let type = v > 0 ? "Unfavorable" : "Favorable";
+            let color = v > 0 ? "#e74c3c" : "#27ae60";
+            document.getElementById('uv-res').innerText = "$" + Math.abs(v) + " (" + type + ")";
+            document.getElementById('uv-res').style.color = color;
+        }
+
+        // 4. Resp
+        function chkResp(t) {
+            const r = document.getElementById('resp-res');
+            if(t==='purch') { r.innerText="Correct (They buy it)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong (They just use it)"; r.style.color="#e74c3c"; }
+        }
+
+        // 5. Fav/Unfav
+        function chkFav(t) {
+            const r = document.getElementById('fav-res');
+            if(t==='U') { r.innerText="Correct (Cost is higher)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong"; r.style.color="#e74c3c"; }
+        }
+
+        // 6. Logic
+        function showStatic() { document.getElementById('logic-res').innerText="Unfair (Apples to Oranges)"; document.getElementById('logic-res').style.color="#e74c3c"; }
+        function showFlex() { document.getElementById('logic-res').innerText="Fair (Adjusted for Vol)"; document.getElementById('logic-res').style.color="#27ae60"; }
+
+        // 11. Rate/Eff
+        function le(t) {
+            const r = document.getElementById('le-res');
+            if(t==='rate') r.innerText="Cost per Hour";
+            else r.innerText="Hours used";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 0: Mind Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #ffffff; overflow: hidden; }
+        .header { position: absolute; top: 0; left: 0; width: 100%; height: 60px; background: #ffffff; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 100; }
+        .logo { font-weight: 700; color: #27ae60; font-size: 1.2rem; }
+        .controls { display: flex; gap: 10px; }
+        .btn { padding: 8px 15px; border: 1px solid #ddd; border-radius: 20px; background: #fff; cursor: pointer; font-size: 0.8rem; color: #555; }
+        #mindmap { width: 100vw; height: 100vh; position: relative; cursor: grab; background: radial-gradient(#fafafa 10%, #ffffff 90%); }
+        .node { position: absolute; border-radius: 8px; padding: 10px 15px; background: white; border: 2px solid #333; text-align: center; font-size: 0.9rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; width: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80px; }
+        .node.root { background: #2c3e50; color: white; border-color: #2c3e50; width: 260px; }
+        
+        /* Branch Colors */
+        .node.b1 { border-color: #27ae60; color: #27ae60; } /* Exam - Green */
+        .node.b2 { border-color: #3498db; color: #3498db; } /* Domains - Blue */
+        .node.b3 { border-color: #f39c12; color: #f39c12; } /* Case Study - Orange */
+        .node.b4 { border-color: #8e44ad; color: #8e44ad; } /* Strategy - Purple */
+
+        .node-copyright { font-size: 0.55rem; color: #999; margin-top: 8px; width: 100%; border-top: 1px solid rgba(0,0,0,0.05); }
+        .node.root .node-copyright { color: #bdc3c7; border-top-color: rgba(255,255,255,0.2); }
+        .toggle-btn { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; background: #333; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; cursor: pointer; z-index: 5; border: 2px solid white; }
+        .node.collapsed .toggle-btn::after { content: '+'; }
+        .node:not(.collapsed) .toggle-btn::after { content: '-'; }
+        
+        svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        path { fill: none; stroke: #bdc3c7; stroke-width: 2px; transition: d 0.3s; }
+        .panel { position: absolute; right: -350px; top: 60px; width: 300px; height: calc(100% - 60px); background: white; border-left: 1px solid #eee; padding: 20px; transition: right 0.3s; z-index: 50; }
+        .panel.active { right: 0; }
+        .story-box { background: #fff8e1; border-left: 4px solid #f1c40f; padding: 15px; margin-bottom: 15px; font-size: 0.9rem; color: #5d4037; font-style: italic; border-radius: 4px; }
+        .footer { position: fixed; bottom: 10px; left: 20px; font-size: 12px; color: #95a5a6; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Session 0: Introduction to FMAA</div>
+        <div class="controls">
+            <button class="btn" onclick="centerMap()">Reset View</button>
+            <button class="btn" onclick="expandAll()">Expand All</button>
+            <button class="btn" onclick="collapseAll()">Collapse All</button>
+        </div>
+    </div>
+    <div id="mindmap"><div id="world"><svg id="svg-canvas"></svg></div></div>
+    <div class="panel" id="detailPanel"><span onclick="document.getElementById('detailPanel').classList.remove('active')" style="float:right; cursor:pointer;">✕</span><h3 id="panelTitle">Details</h3><div id="panelContent"></div></div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        const treeData = {
+            id: "root", label: "FMAA Introduction", type: "root", desc: "Financial and Managerial Accounting Associate.", narrative: "The journey begins here for Sophia and Urban Wheels.",
+            children: [
+                { id: "exam", label: "Exam Details", type: "b1", desc: "The logistics.", children: [
+                    { id: "fmt", label: "Format", type: "b1", desc: "80 MCQs. 2 Hours. No Essays." },
+                    { id: "score", label: "Scoring", type: "b1", desc: "Scale: 0-500. Pass: 360.", narrative: "Sophia aims for a 400+ to be safe." },
+                    { id: "org", label: "IMA", type: "b1", desc: "Institute of Management Accountants. The certifying body." }
+                ]},
+                { id: "dom", label: "5 Content Domains", type: "b2", desc: "The Syllabus.", children: [
+                    { id: "d1", label: "1. Gen. Accounting (25%)", type: "b2", desc: "Cycles, Controls, General Ledger." },
+                    { id: "d2", label: "2. Fin. Statements (25%)", type: "b2", desc: "Reporting (Balance Sheet, Income Statement)." },
+                    { id: "d3", label: "3. Planning (20%)", type: "b2", desc: "Budgeting & Forecasting." },
+                    { id: "d4", label: "4. Cost Mgmt (20%)", type: "b2", desc: "Product Costing & Variances." },
+                    { id: "d5", label: "5. Ethics (10%)", type: "b2", desc: "Professional Practice." }
+                ]},
+                { id: "case", label: "Case: Urban Wheels", type: "b3", desc: "Our learning vehicle.", narrative: "A chaotic scooter startup in Austin, Texas.", children: [
+                    { id: "liam", label: "Liam (CEO)", type: "b3", desc: "Product genius, accounting novice.", narrative: "He keeps receipts in a shoebox." },
+                    { id: "sophia", label: "Sophia (You)", type: "b3", desc: "The Bridge.", narrative: "Translating engineering into finance." },
+                    { id: "marcus", label: "Marcus (Investor)", type: "b3", desc: "The External User.", narrative: "Demands GAAP-compliant reports." }
+                ]},
+                { id: "strat", label: "Study Strategy", type: "b4", desc: "How to pass.", children: [
+                    { id: "time", label: "90 Hours", type: "b4", desc: "26 Sessions x 3 hrs + Review." },
+                    { id: "tools", label: "Tools", type: "b4", desc: "Excel, Infographics, Flashcards." },
+                    { id: "tech", label: "Focus", type: "b4", desc: "Understand concepts, don't just memorize." }
+                ]}
+            ]
+        };
+
+        const container = document.getElementById('mindmap');
+        const world = document.getElementById('world');
+        const svg = document.getElementById('svg-canvas');
+        let nodes=[], links=[], scale=1, pannedX=window.innerWidth/2-130, pannedY=50, isDragging=false, startX, startY;
+        const levelHeight=180, widthPerNode=240;
+
+        function init() { renderTree(); updateTransform(); }
+
+        function renderTree() {
+            nodes=[]; links=[];
+            const process = (d, level, p) => {
+                const n = { ...d, level, parent: p, collapsed: d.collapsed };
+                nodes.push(n);
+                if(p) links.push({ from: p, to: n });
+                if(!d.collapsed && d.children) d.children.forEach(c => process(c, level+1, n));
+                return n;
+            };
+            process(treeData, 0, null);
+
+            let leafX=0;
+            const doLayout = (n) => {
+                const vn = nodes.find(x => x.id === n.id);
+                if(n.collapsed || !n.children || n.children.length===0) { vn.x=leafX; leafX+=widthPerNode; }
+                else {
+                    n.children.forEach(doLayout);
+                    const first=nodes.find(x=>x.id===n.children[0].id), last=nodes.find(x=>x.id===n.children[n.children.length-1].id);
+                    vn.x=(first.x+last.x)/2;
+                }
+                vn.y=vn.level*levelHeight;
+            };
+            doLayout(treeData);
+            const r=nodes.find(x=>x.id==="root"); const off=r.x; nodes.forEach(n=>n.x-=off);
+
+            world.innerHTML=''; world.appendChild(svg); svg.innerHTML='';
+            links.forEach(l => {
+                const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+                const sx=l.from.x+(l.from.type==='root'?130:110), sy=l.from.y+80, ex=l.to.x+110, ey=l.to.y;
+                p.setAttribute("d", `M${sx},${sy} C${sx},${sy+50} ${ex},${ey-50} ${ex},${ey}`);
+                svg.appendChild(p);
+            });
+            nodes.forEach(n => {
+                const el=document.createElement('div'); el.className=`node ${n.type} ${n.collapsed?'collapsed':''}`;
+                el.style.left=n.x+"px"; el.style.top=n.y+"px";
+                el.innerHTML=`<span>${n.label}</span><div class="node-copyright">Copyright © 2026 TillSkill.com</div>`;
+                if(n.children && n.children.length>0) {
+                    const b=document.createElement('div'); b.className='toggle-btn';
+                    b.onclick=(e)=>{e.stopPropagation(); toggleNode(n);}; el.appendChild(b);
+                }
+                el.onclick=(e)=>{e.stopPropagation(); showDetails(n);};
+                world.appendChild(el);
+            });
+        }
+
+        function toggleNode(d) { 
+            const find = (n) => { if(n.id===d.id) n.collapsed=!n.collapsed; else if(n.children) n.children.forEach(find); };
+            find(treeData); renderTree(); 
+        }
+        function expandAll() { const r=(d)=>{ d.collapsed=false; if(d.children) d.children.forEach(r); }; r(treeData); renderTree(); }
+        function collapseAll() { const r=(d)=>{ if(d.type!=='root') d.collapsed=true; if(d.children) d.children.forEach(r); }; r(treeData); renderTree(); }
+        function showDetails(n) {
+            document.getElementById('detailPanel').classList.add('active');
+            document.getElementById('panelTitle').innerText = n.label;
+            document.getElementById('panelContent').innerHTML = (n.narrative ? `<div class="story-box"><strong>Case Note:</strong><br>${n.narrative}</div>` : "") + `<p>${n.desc}</p>`;
+        }
+        function updateTransform() { world.style.transform=`translate(${pannedX}px, ${pannedY}px) scale(${scale})`; }
+        function centerMap() { scale=1; pannedX=window.innerWidth/2-130; pannedY=50; updateTransform(); }
+
+        container.addEventListener('mousedown', e=>{ if(e.target===container||e.target===world||e.target.tagName==='svg'){ isDragging=true; startX=e.clientX-pannedX; startY=e.clientY-pannedY; container.style.cursor='grabbing'; }});
+        window.addEventListener('mouseup', ()=>{ isDragging=false; container.style.cursor='grab'; });
+        window.addEventListener('mousemove', e=>{ if(!isDragging)return; e.preventDefault(); pannedX=e.clientX-startX; pannedY=e.clientY-startY; updateTransform(); });
+        container.addEventListener('wheel', e=>{ e.preventDefault(); scale=Math.min(Math.max(0.2, scale+(e.deltaY>0?-0.1:0.1)), 3); updateTransform(); });
+
+        init();
+    </script>
+</body>
+</html>

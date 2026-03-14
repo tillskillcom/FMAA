@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 3 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 3: Planning & Budgeting (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Master Budget", a: "A comprehensive financial plan for the year."},
+            {q: "Sales Budget", a: "The first budget prepared. Forecasts expected revenue."},
+            {q: "Production Budget Formula", a: "Budgeted Sales + Desired Ending Inv - Beginning Inv."},
+            {q: "Direct Materials Budget", a: "Calculates quantity and cost of raw materials needed."},
+            {q: "Cash Budget", a: "Estimates cash inflows and outflows to ensure liquidity."},
+            {q: "Strategic Planning", a: "Long-term goals (5-10 years)."},
+            {q: "Tactical Planning", a: "Short-term execution (1 year)."},
+            {q: "Top-Down Budgeting", a: "Management sets targets. Fast but low buy-in."},
+            {q: "Bottom-Up Budgeting", a: "Participative. Employees set targets. Accurate but slow."},
+            {q: "Budgetary Slack", a: "Underestimating revenue or overestimating expense to make targets easier."},
+            {q: "Zero-Based Budgeting", a: "Starting from $0 and justifying every expense."},
+            {q: "Pro Forma Statements", a: "Projected financial statements based on the budget."},
+            {q: "Operating Budgets", a: "Sales, Production, Materials, Labor, Overhead."},
+            {q: "Financial Budgets", a: "Cash Budget, Pro Forma BS, Capital Budget."},
+            {q: "Continuous (Rolling) Budget", a: "A budget that stays a full year ahead by adding a new month as one expires."},
+            {q: "Static Budget", a: "Prepared for only one level of activity."},
+            {q: "Flexible Budget", a: "Adjusts the budget based on actual level of activity."},
+            {q: "Direct Labor Budget", a: "Calculates hours and cost of labor required."},
+            {q: "Manufacturing Overhead", a: "Indirect costs (Rent, Power, Supervisor Salary)."},
+            {q: "Selling & Admin Budget", a: "Operating expenses not related to production."},
+            {q: "Capital Budgeting", a: "Planning for long-term assets (Machines, Factories)."},
+            {q: "Cash Receipts", a: "Inflows from customers (Collections)."},
+            {q: "Cash Disbursements", a: "Outflows to suppliers and employees."},
+            {q: "Safety Stock", a: "Extra inventory held to guard against uncertainty."},
+            {q: "Just-In-Time (JIT)", a: "System to minimize inventory by purchasing only when needed."},
+            {q: "Forecasting", a: "Predicting future events (Passive)."},
+            {q: "Budgeting", a: "Planning future events (Active)."},
+            {q: "Variance", a: "Difference between Actual and Budget."},
+            {q: "Cash Conversion Cycle", a: "Time between paying for materials and collecting cash from sales."},
+            {q: "Liquidity Crisis", a: "Running out of cash despite being profitable."},
+            {q: "Incremental Budgeting", a: "Using last year's budget as a base and adding a percentage."},
+            {q: "Goal Congruence", a: "Alignment of individual goals with company goals."},
+            {q: "Participative Budgeting Benefit", a: "Higher morale and ownership."},
+            {q: "Participative Budgeting Risk", a: "Budgetary Slack."},
+            {q: "Depreciation in Cash Budget", a: "Excluded (Non-cash expense)."},
+            {q: "Ending Inventory", a: "Becomes Beginning Inventory of next period."},
+            {q: "Standard Cost", a: "A pre-determined cost used for budgeting."},
+            {q: "Fixed Cost", a: "Remains constant in total (e.g., Rent)."},
+            {q: "Variable Cost", a: "Changes in total with activity (e.g., Materials)."},
+            {q: "Sales Forecast Factors", a: "History, Economy, Competition, Marketing."},
+            {q: "Production Budget Unit", a: "Units (not Dollars)."},
+            {q: "Materials Budget Unit", a: "Quantity and Dollars."},
+            {q: "Pro Forma Income Statement", a: "Shows expected Net Income."},
+            {q: "Pro Forma Balance Sheet", a: "Shows expected Financial Position."},
+            {q: "Budget Committee", a: "Group responsible for approving the budget."},
+            {q: "Benchmarking", a: "Comparing performance to industry standards."},
+            {q: "Constraint", a: "A limiting factor (e.g., Machine hours) that restricts production."},
+            {q: "Bottleneck", a: "The point in the process that limits total output."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

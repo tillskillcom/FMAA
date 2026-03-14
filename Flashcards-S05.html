@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 5 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 5: CVP Analysis (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Contribution Margin (CM)", a: "Sales Revenue - Variable Costs."},
+            {q: "Unit Contribution Margin", a: "Selling Price - Variable Cost per Unit."},
+            {q: "Contribution Margin Ratio", a: "Unit CM / Selling Price."},
+            {q: "Break-Even Point (Units)", a: "Total Fixed Costs / Unit CM."},
+            {q: "Break-Even Point (Dollars)", a: "Total Fixed Costs / CM Ratio."},
+            {q: "Target Profit (Units)", a: "(Fixed Costs + Target Profit) / Unit CM."},
+            {q: "Margin of Safety (Units)", a: "Actual Sales (Units) - Break-Even Sales (Units)."},
+            {q: "Margin of Safety (%)", a: "Margin of Safety / Actual Sales."},
+            {q: "Operating Leverage", a: "Measure of how sensitive Net Income is to % change in Sales. (Total CM / Net Income)."},
+            {q: "High Operating Leverage", a: "High Fixed Costs, Low Variable Costs. Risky but high reward."},
+            {q: "Low Operating Leverage", a: "Low Fixed Costs, High Variable Costs. Stable but lower reward."},
+            {q: "CM Income Statement", a: "Sales - Variable = CM - Fixed = Net Income."},
+            {q: "Variable Cost Ratio", a: "Variable Costs / Sales (or 1 - CM Ratio)."},
+            {q: "Sales Mix", a: "The relative proportions in which a company's products are sold."},
+            {q: "Weighted Average CM", a: "Used to calculate BEP for multi-product companies."},
+            {q: "Indifference Point", a: "The volume level at which two options yield the same profit."},
+            {q: "Relevant Range", a: "The range of activity where fixed/variable assumptions hold true."},
+            {q: "Step Costs", a: "Fixed costs that increase in steps (e.g., adding a supervisor)."},
+            {q: "Sensitivity Analysis", a: "Testing 'what-if' scenarios (e.g., if price drops 10%)."},
+            {q: "Shut Down Point", a: "Point where Revenue < Variable Costs (Negative CM)."},
+            {q: "Sunk Cost in CVP", a: "Ignored (Irrelevant)."},
+            {q: "Net Income at BEP", a: "Zero."},
+            {q: "Total Revenue Line", a: "Starts at 0 and slopes up."},
+            {q: "Total Cost Line", a: "Starts at Fixed Cost level and slopes up."},
+            {q: "Profit Zone", a: "Area on graph where Revenue > Total Cost."},
+            {q: "Loss Zone", a: "Area on graph where Revenue < Total Cost."},
+            {q: "Assuming Linearity", a: "CVP assumes costs and revenues are straight lines."},
+            {q: "Target Profit", a: "Desired Net Income."},
+            {q: "Pre-Tax Profit Formula", a: "After-Tax Profit / (1 - Tax Rate)."},
+            {q: "Unit Sales for Target Profit", a: "(FC + Target) / Unit CM."},
+            {q: "Increase in Fixed Costs...", a: "Increases Break-Even Point."},
+            {q: "Increase in Variable Costs...", a: "Decreases CM, Increases Break-Even Point."},
+            {q: "Increase in Price...", a: "Increases CM, Decreases Break-Even Point."},
+            {q: "Gross Margin vs CM", a: "GM subtracts Mfg Fixed Costs; CM subtracts ALL Variable Costs."},
+            {q: "Decision Making", a: "CM is better than GM for short-term decisions."},
+            {q: "Absorption Costing & CVP", a: "Not compatible. CVP needs Variable Costing."},
+            {q: "Throughput", a: "Sales - Direct Materials (in some contexts)."},
+            {q: "Cost Structure", a: "The mix of fixed and variable costs."},
+            {q: "Economies of Scale", a: "Fixed cost per unit drops as volume rises."},
+            {q: "Forecast Error", a: "Difference between actual sales and predicted sales."},
+            {q: "Incremental Analysis", a: "Looking only at changes in Revenue and Cost."},
+            {q: "Safety Stock", a: "Does not directly affect CVP math, but affects production."},
+            {q: "Unit CM of $800", a: "Each sale contributes $800 to fixed costs."},
+            {q: "CM Ratio of 40%", a: "40 cents of every dollar is contribution."},
+            {q: "BEP if FC=0", a: "0 units."},
+            {q: "BEP if CM < 0", a: "Impossible (Will never break even)."},
+            {q: "Graph X-Axis", a: "Volume (Units)."},
+            {q: "Graph Y-Axis", a: "Dollars ($)."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

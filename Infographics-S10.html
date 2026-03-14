@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 10: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=number] { width: 70px; padding: 5px; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .cost-row { display: flex; justify-content: space-between; width: 100%; font-size: 0.8rem; }
+        .dep-graph { width: 100%; height: 100px; background: #eee; position: relative; display: flex; align-items: flex-end; justify-content: space-around; }
+        .bar { width: 20px; background: #3498db; transition: height 0.5s; }
+        .bv-box { border: 2px solid #333; padding: 5px; text-align: center; width: 80%; }
+        .gl-calc { display: flex; flex-direction: column; gap: 5px; width: 100%; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 10: Fixed Assets</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. Depreciation Calculator</div><div class="card-icon">📉</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="cost-row"><label>Cost:</label><input type="number" id="cost" value="50000"></div>
+                <div class="cost-row"><label>Salvage:</label><input type="number" id="salv" value="5000"></div>
+                <div class="cost-row"><label>Life (Yrs):</label><input type="number" id="life" value="5"></div>
+                <div class="controls">
+                    <button onclick="calcDep('sl')">Straight Line (Yr 1)</button>
+                    <button onclick="calcDep('ddb')">DDB (Yr 1)</button>
+                </div>
+                <div class="result-box" id="dep-res">Expense: ?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. CapEx vs OpEx</div><div class="card-icon">🛠️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="exp-item" style="font-weight:bold;">New Engine (Extends life)</div>
+                <div class="controls">
+                    <button onclick="chkCap('cap')">Capitalize</button>
+                    <button onclick="chkCap('op')">Expense</button>
+                </div>
+                <div class="result-box" id="cap-res">Asset or Expense?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Book Value Tracker</div><div class="card-icon">📘</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="bv-box">Cost: $50k</div>
+                <div style="font-size:2rem;">-</div>
+                <div class="bv-box" style="border-color:#e74c3c;">Accum Dep: $20k</div>
+                <div style="font-size:2rem;">=</div>
+                <div class="result-box">Book Value: $30k</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Gain/Loss Calculator</div><div class="card-icon">💰</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="gl-calc">
+                    <div>Cash Received: <input type="number" id="cash" value="25000"></div>
+                    <div>Book Value: 23000</div>
+                </div>
+                <div class="controls"><button onclick="calcGL()">Calculate</button></div>
+                <div class="result-box" id="gl-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. SL vs DDB Pattern</div><div class="card-icon">📊</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls"><button onclick="showGraph('sl')">Straight Line</button><button onclick="showGraph('ddb')">DDB</button></div>
+                <div class="dep-graph">
+                    <div class="bar" id="b1"></div><div class="bar" id="b2"></div><div class="bar" id="b3"></div>
+                </div>
+                <div class="result-box" id="graph-res">Select Method</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Impairment Test</div><div class="card-icon">⚠️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">BV ($100) > Future Cash ($80)</div>
+                <div class="controls"><button onclick="impair()">Test</button></div>
+                <div class="result-box" id="imp-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Land Rule</div><div class="card-icon">🌳</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem;">🚫</div>
+                <div class="result-box">Land is NOT Depreciated</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Intangibles</div><div class="card-icon">👻</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="tang('pat')">Patent</button>
+                    <button onclick="tang('good')">Goodwill</button>
+                </div>
+                <div class="result-box" id="tang-res">Amortize or Impair?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Asset Turnover</div><div class="card-icon">🔄</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Sales / Assets</div>
+                <div class="result-box">Efficiency Metric</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Determining Cost</div><div class="card-icon">🏷️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <ul style="text-align:left; font-size:0.8rem;">
+                    <li>Price ✅</li>
+                    <li>Install ✅</li>
+                    <li>Training ❌ (Exp)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Units of Production</div><div class="card-icon">⚙️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>(Cost-Salv)/Total Units</div>
+                <div class="result-box">Activity Based</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Change in Estimate</div><div class="card-icon">🔮</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">New Life Estimate</div>
+                <div class="result-box">Prospective (Future Only)</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. Calc Dep
+        function calcDep(m) {
+            let c = parseFloat(document.getElementById('cost').value);
+            let s = parseFloat(document.getElementById('salv').value);
+            let l = parseFloat(document.getElementById('life').value);
+            let res = 0;
+            if(m==='sl') res = (c-s)/l;
+            else res = c * (2/l); // DDB on initial cost
+            document.getElementById('dep-res').innerText = "Expense: $" + res.toFixed(0);
+        }
+
+        // 2. CapEx
+        function chkCap(t) {
+            const r = document.getElementById('cap-res');
+            if(t==='cap') { r.innerText="Correct (Asset)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong (It improves asset)"; r.style.color="#e74c3c"; }
+        }
+
+        // 4. Gain/Loss
+        function calcGL() {
+            let c = parseFloat(document.getElementById('cash').value);
+            let bv = 23000;
+            let dif = c - bv;
+            let txt = dif > 0 ? "Gain" : "Loss";
+            document.getElementById('gl-res').innerText = txt + ": $" + Math.abs(dif);
+            document.getElementById('gl-res').style.color = dif > 0 ? "#27ae60" : "#e74c3c";
+        }
+
+        // 5. Graph
+        function showGraph(t) {
+            if(t==='sl') {
+                document.getElementById('b1').style.height="50%"; document.getElementById('b2').style.height="50%"; document.getElementById('b3').style.height="50%";
+                document.getElementById('graph-res').innerText = "Steady Expense";
+            } else {
+                document.getElementById('b1').style.height="90%"; document.getElementById('b2').style.height="60%"; document.getElementById('b3').style.height="30%";
+                document.getElementById('graph-res').innerText = "Front-Loaded Expense";
+            }
+        }
+
+        // 6. Impair
+        function impair() {
+            document.getElementById('imp-res').innerText = "IMPAIRED (Write Down)";
+            document.getElementById('imp-res').style.color = "#e74c3c";
+        }
+
+        // 8. Tangible
+        function tang(t) {
+            const r = document.getElementById('tang-res');
+            if(t==='pat') r.innerText = "Amortize (Finite Life)";
+            else r.innerText = "Impairment Test (Indefinite)";
+        }
+    </script>
+</body>
+</html>

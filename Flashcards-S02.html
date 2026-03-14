@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 2 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 2: Financial Reporting (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Income Statement Purpose", a: "Reports profitability over a period of time."},
+            {q: "Balance Sheet Purpose", a: "Reports financial position at a specific point in time."},
+            {q: "Gross Profit Formula", a: "Sales Revenue - Cost of Goods Sold."},
+            {q: "Operating Income Formula", a: "Gross Profit - Operating Expenses."},
+            {q: "Net Income Formula", a: "Operating Income +/- Non-Operating Items - Taxes."},
+            {q: "Retained Earnings Formula", a: "Beginning RE + Net Income - Dividends."},
+            {q: "Current Asset", a: "Asset expected to be converted to cash or used within one year."},
+            {q: "Current Liability", a: "Obligation due within one year."},
+            {q: "Non-Current Asset", a: "Long-term asset (e.g., Equipment, Patents)."},
+            {q: "Liquidity", a: "How quickly an asset can be converted to cash."},
+            {q: "Solvency", a: "Ability to pay long-term debts."},
+            {q: "Current Ratio", a: "Current Assets / Current Liabilities."},
+            {q: "Working Capital", a: "Current Assets - Current Liabilities."},
+            {q: "Prepaid Expense", a: "Current Asset (paid in advance)."},
+            {q: "Unearned Revenue", a: "Current Liability (cash received, service owed)."},
+            {q: "Accounts Receivable", a: "Current Asset."},
+            {q: "Accounts Payable", a: "Current Liability."},
+            {q: "Accumulated Depreciation", a: "Contra-Asset (reduces book value of PP&E)."},
+            {q: "Book Value", a: "Cost - Accumulated Depreciation."},
+            {q: "Intangible Asset", a: "Asset with no physical substance (e.g., Patent)."},
+            {q: "Goodwill", a: "Intangible asset arising from acquiring a company for more than fair value of net assets."},
+            {q: "Multi-Step Income Statement", a: "Separates Operating and Non-Operating activities."},
+            {q: "Operating Expenses", a: "Costs to run the business (Rent, Salaries, Marketing)."},
+            {q: "Cost of Goods Sold (COGS)", a: "Direct costs of producing goods sold."},
+            {q: "Dividends", a: "Distribution of earnings to shareholders (Not an expense)."},
+            {q: "Statement of Retained Earnings", a: "Shows changes in RE due to Net Income and Dividends."},
+            {q: "Order of Preparation", a: "1. Income Stmt, 2. Stmt of RE, 3. Balance Sheet."},
+            {q: "Why Balance Sheet Balances", a: "Because Net Income flows into Equity (RE)."},
+            {q: "US GAAP vs IFRS (Liquidity)", a: "GAAP: Most liquid first. IFRS: Least liquid first."},
+            {q: "Operating Cycle", a: "Time from buying inventory to collecting cash from sales."},
+            {q: "Classified Balance Sheet", a: "Groups assets/liabs into Current and Non-Current."},
+            {q: "Interest Expense", a: "Non-Operating Item (usually)."},
+            {q: "Inventory Classification", a: "Current Asset."},
+            {q: "Land Depreciation", a: "None. Land is not depreciated."},
+            {q: "Patent Classification", a: "Non-Current Intangible Asset."},
+            {q: "Wages Payable", a: "Current Liability."},
+            {q: "Mortgage Payable (20 years)", a: "Non-Current Liability (mostly)."},
+            {q: "Snapshot vs Video", a: "Balance Sheet is Snapshot; Income Stmt is Video."},
+            {q: "Net Loss Impact", a: "Decreases Retained Earnings."},
+            {q: "Historical Cost", a: "Assets are recorded at cost, not market value."},
+            {q: "Full Disclosure Principle", a: "Must report all relevant info (Notes to FS)."},
+            {q: "Consistency Principle", a: "Use same methods year to year."},
+            {q: "Accrual Accounting", a: "Record Rev/Exp when incurred, not when cash moves."},
+            {q: "EBIT", a: "Earnings Before Interest and Taxes (Operating Income)."},
+            {q: "Bottom Line", a: "Net Income."},
+            {q: "Top Line", a: "Revenue."},
+            {q: "Trademark", a: "Intangible Asset."},
+            {q: "Copyright", a: "Intangible Asset."},
+            {q: "Capital Structure", a: "Mix of Debt and Equity financing."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

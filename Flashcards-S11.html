@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 11 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 11: Liabilities & Equity (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Current Liability", a: "Obligation due within one year or operating cycle."},
+            {q: "Non-Current Liability", a: "Obligation due after one year."},
+            {q: "Bonds Payable", a: "Long-term debt instrument promising interest and principal."},
+            {q: "Face Value (Par)", a: "Amount paid at maturity."},
+            {q: "Coupon Rate", a: "Interest rate stated on the bond (pays cash)."},
+            {q: "Market Rate", a: "Interest rate demanded by investors (sets price)."},
+            {q: "Bond Discount", a: "Market Rate > Coupon Rate. Price < Face Value."},
+            {q: "Bond Premium", a: "Market Rate < Coupon Rate. Price > Face Value."},
+            {q: "Common Stock", a: "Basic ownership share with voting rights."},
+            {q: "Preferred Stock", a: "Stock with dividend priority but usually no voting rights."},
+            {q: "Treasury Stock", a: "Shares bought back by the company. Contra-Equity."},
+            {q: "Retained Earnings", a: "Cumulative Net Income minus Dividends."},
+            {q: "Additional Paid-In Capital (APIC)", a: "Excess paid by investors over Par Value."},
+            {q: "Declaration Date", a: "Date board authorizes dividend. Liability created."},
+            {q: "Record Date", a: "Date determining which shareholders get paid. No entry."},
+            {q: "Payment Date", a: "Date cash is distributed. Liab decreases."},
+            {q: "Stock Split", a: "Increases shares, decreases par value. No accounting entry."},
+            {q: "Debt-to-Equity Ratio", a: "Total Liabilities / Total Equity."},
+            {q: "Times Interest Earned", a: "EBIT / Interest Expense."},
+            {q: "Contingent Liability", a: "Potential liability (e.g., lawsuit). Record if probable & estimable."},
+            {q: "Warranty Liability", a: "Estimated cost of future repairs. Recorded at sale."},
+            {q: "Off-Balance Sheet Financing", a: "Keep debt off books (e.g., old lease rules) to improve ratios."},
+            {q: "Leverage", a: "Using debt to increase potential return on equity."},
+            {q: "Solvency", a: "Ability to pay long-term debts."},
+            {q: "Liquidity", a: "Ability to pay short-term debts."},
+            {q: "Par Value", a: "Arbitrary legal capital amount per share."},
+            {q: "Authorized Shares", a: "Max shares allowed by charter."},
+            {q: "Issued Shares", a: "Shares sold to investors."},
+            {q: "Outstanding Shares", a: "Issued shares minus Treasury shares."},
+            {q: "Dividend Yield", a: "Annual Dividend / Stock Price."},
+            {q: "Earnings Per Share (EPS)", a: "(Net Income - Pref Div) / Avg Common Shares."},
+            {q: "Working Capital", a: "Current Assets - Current Liabilities."},
+            {q: "Accrued Liability", a: "Expense incurred but not yet paid (e.g., Wages Payable)."},
+            {q: "Unearned Revenue", a: "Cash received before earning it. Current Liability."},
+            {q: "Effective Interest Rate", a: "Market rate at time of issue. Used for expense calc."},
+            {q: "Amortization of Discount", a: "Increases Interest Expense above cash paid."},
+            {q: "Amortization of Premium", a: "Decreases Interest Expense below cash paid."},
+            {q: "Cumulative Preferred Stock", a: "Unpaid dividends accumulate (Arrears) and must be paid before Common."},
+            {q: "Deficit", a: "Negative Retained Earnings balance."},
+            {q: "Callable Bond", a: "Issuer can pay off bond early."},
+            {q: "Convertible Bond", a: "Bondholder can swap bond for stock."},
+            {q: "Initial Public Offering (IPO)", a: "First sale of stock to the public."},
+            {q: "Underwriter", a: "Bank that facilitates stock/bond issuance."},
+            {q: "Credit Rating", a: "Assessment of creditworthiness (e.g., AAA, Junk)."},
+            {q: "Collateral", a: "Assets pledged to secure a loan."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

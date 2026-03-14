@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 13 Flashcards</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        h1 { text-align: center; color: #2C3E50; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .card { background-color: transparent; width: 100%; height: 200px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; background: white; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .card-front { color: #2C3E50; font-weight: bold; font-size: 1rem; border-top: 5px solid #27ae60; }
+        .card-back { background-color: #27ae60; color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+        .card-copyright { position: absolute; bottom: 5px; right: 10px; font-size: 0.6rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <h1>Session 13: Analysis (50 Cards)</h1>
+    <div class="controls"><button onclick="renderCards(cardsData)">Reset</button><button onclick="shuffleCards()">Shuffle</button></div>
+    <div class="grid" id="cardGrid"></div>
+    <script>
+        const cardsData = [
+            {q: "Horizontal Analysis", a: "Comparing financial data over time (Trend Analysis)."},
+            {q: "Vertical Analysis", a: "Expressing items as a percentage of a base (Common Size)."},
+            {q: "Vertical Analysis Base (Income Stmt)", a: "Net Sales."},
+            {q: "Vertical Analysis Base (Balance Sheet)", a: "Total Assets."},
+            {q: "Liquidity", a: "Ability to pay short-term obligations."},
+            {q: "Solvency", a: "Ability to pay long-term obligations."},
+            {q: "Profitability", a: "Ability to generate earnings."},
+            {q: "Current Ratio", a: "Current Assets / Current Liabilities."},
+            {q: "Quick Ratio (Acid Test)", a: "(Cash + Marketable Securities + AR) / Current Liabilities."},
+            {q: "Working Capital", a: "Current Assets - Current Liabilities."},
+            {q: "Debt-to-Equity Ratio", a: "Total Liabilities / Total Equity."},
+            {q: "Times Interest Earned", a: "EBIT / Interest Expense."},
+            {q: "Gross Profit Margin", a: "(Sales - COGS) / Sales."},
+            {q: "Profit Margin (Net Margin)", a: "Net Income / Sales."},
+            {q: "Return on Assets (ROA)", a: "Net Income / Average Total Assets."},
+            {q: "Return on Equity (ROE)", a: "Net Income / Average Total Equity."},
+            {q: "Asset Turnover", a: "Sales / Average Total Assets."},
+            {q: "Inventory Turnover", a: "COGS / Average Inventory."},
+            {q: "Days Sales in Inventory", a: "365 / Inventory Turnover."},
+            {q: "AR Turnover", a: "Net Credit Sales / Average AR."},
+            {q: "Days Sales Outstanding (DSO)", a: "365 / AR Turnover."},
+            {q: "Earnings Per Share (EPS)", a: "(Net Income - Preferred Div) / Avg Common Shares."},
+            {q: "Price-to-Earnings (P/E) Ratio", a: "Market Price per Share / EPS."},
+            {q: "Dividend Payout Ratio", a: "Dividends per Share / EPS."},
+            {q: "Dividend Yield", a: "Annual Dividend / Stock Price."},
+            {q: "DuPont Analysis", a: "Breaking ROE into Margin, Turnover, and Leverage."},
+            {q: "Leverage Multiplier (DuPont)", a: "Average Total Assets / Average Total Equity."},
+            {q: "Benchmarking", a: "Comparing ratios to competitors or industry averages."},
+            {q: "Quality of Earnings", a: "Operating Cash Flow / Net Income."},
+            {q: "Book Value per Share", a: "(Total Equity - Preferred Equity) / Common Shares."},
+            {q: "Limitations of Ratio Analysis", a: "Historical cost, inflation, different accounting methods."},
+            {q: "Window Dressing", a: "Manipulating financial data near period-end to improve ratios."},
+            {q: "Operating Cycle", a: "Days Inventory + Days Receivables."},
+            {q: "Cash Conversion Cycle", a: "Days Inv + Days Rec - Days Payables."},
+            {q: "Fixed Asset Turnover", a: "Sales / Average Net Fixed Assets."},
+            {q: "Debt Ratio", a: "Total Liabilities / Total Assets."},
+            {q: "Trend Percentage", a: "(Current Year Amount / Base Year Amount) x 100."},
+            {q: "Common Size Income Statement", a: "All items as % of Sales."},
+            {q: "Common Size Balance Sheet", a: "All items as % of Assets."},
+            {q: "Solvency vs Liquidity", a: "Long-term vs Short-term survival."},
+            {q: "High P/E Ratio Implication", a: "Market expects high growth."},
+            {q: "Low Current Ratio Implication", a: "Potential liquidity crisis."},
+            {q: "High Debt-to-Equity Implication", a: "High financial risk (Leverage)."},
+            {q: "Return on Investment (ROI)", a: "Generic term for returns (usually Net Income / Investment)."},
+            {q: "EBIT", a: "Earnings Before Interest and Taxes."}
+        ];
+
+        function renderCards(d) {
+            const g = document.getElementById('cardGrid'); g.innerHTML = '';
+            d.forEach(i => {
+                const c = document.createElement('div'); c.className = 'card';
+                c.innerHTML = `<div class="card-inner"><div class="card-front">${i.q}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div><div class="card-back">${i.a}<div class="card-copyright">Copyright © 2026 TillSkill.com</div></div></div>`;
+                c.onclick = function() { this.classList.toggle('flipped'); };
+                g.appendChild(c);
+            });
+        }
+        function shuffleCards() { renderCards([...cardsData].sort(() => 0.5 - Math.random())); }
+        renderCards(cardsData);
+    </script>
+</body>
+</html>

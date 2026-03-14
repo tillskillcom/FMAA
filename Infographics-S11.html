@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 11: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=range] { width: 100%; cursor: pointer; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .seesaw-base { width: 100%; height: 50px; position: relative; display: flex; justify-content: center; margin-bottom: 10px; }
+        .seesaw-plank { width: 80%; height: 5px; background: #333; position: relative; transition: transform 0.3s; transform-origin: center; }
+        .fulcrum { width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 20px solid #333; margin-top: 5px; }
+        .weight { width: 40px; height: 40px; background: #3498db; position: absolute; top: -40px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; border-radius: 5px; }
+        .eq-pie { width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#3498db 0% 33%, #27ae60 33% 66%, #f1c40f 66% 100%); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 11: Liab & Equity</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. Bond Pricing Teeter-Totter</div><div class="card-icon">⚖️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="seesaw-base">
+                    <div class="seesaw-plank" id="plank">
+                        <div class="weight" style="left:0;">Cpn</div>
+                        <div class="weight" style="right:0; background:#e74c3c;">Mkt</div>
+                    </div>
+                </div>
+                <div class="fulcrum"></div>
+                <div class="controls">
+                    <label>Market Rate vs Coupon (5%)</label>
+                    <input type="range" min="1" max="10" value="5" oninput="updBond(this.value)">
+                </div>
+                <div class="result-box" id="bond-res">Par (100)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Equity Composition</div><div class="card-icon">🥧</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="eq-pie"></div>
+                <div style="font-size:0.7rem; margin-top:5px;">
+                    <span style="color:#3498db;">Common</span> | <span style="color:#27ae60;">APIC</span> | <span style="color:#f1c40f;">RE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Treasury Stock Impact</div><div class="card-icon">↩️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Total Equity: $1000</div>
+                <div class="controls"><button onclick="buyTS()">Buy $100 Treasury Stock</button></div>
+                <div class="result-box" id="ts-res">Equity: $1000</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Leverage Slider</div><div class="card-icon">⚙️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <label>Debt Level</label>
+                    <input type="range" min="0" max="100" value="50" oninput="updLev(this.value)">
+                </div>
+                <div class="result-box" id="lev-res">Balanced</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Dividend Dates</div><div class="card-icon">🗓️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="controls">
+                    <button onclick="divDate('dec')">Declaration</button>
+                    <button onclick="divDate('pay')">Payment</button>
+                </div>
+                <div class="result-box" id="div-res">Select Date</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Current vs Non-Current</div><div class="card-icon">⏳</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="liab-nm" style="font-weight:bold;">10-Year Bond</div>
+                <div class="controls">
+                    <button onclick="chkLiab('cur')">Current</button>
+                    <button onclick="chkLiab('non')">Non-Current</button>
+                </div>
+                <div class="result-box" id="liab-res">?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Stock Split</div><div class="card-icon">✂️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; justify-content:center; gap:10px;">
+                    <div style="border:1px solid #333; padding:10px;">1 Share ($100)</div>
+                    <div style="font-size:1.5rem;">➡️</div>
+                    <div style="border:1px solid #333; padding:10px;">2 Shares ($50)</div>
+                </div>
+                <div class="result-box">No Journal Entry</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Retained Earnings Roll</div><div class="card-icon">📜</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.7rem;">Beg + NI - Div = End</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. Preferred Stock</div><div class="card-icon">👑</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem;">1st</div>
+                <div class="result-box">Paid before Common</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. APIC Calculator</div><div class="card-icon">➕</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem;">Price $10 - Par $1 = $9 APIC</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Debt-to-Equity Ratio</div><div class="card-icon">➗</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Liab / Equity</div>
+                <div class="result-box">Solvency Metric</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Contingent Liability</div><div class="card-icon">❓</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Lawsuit Pending</div>
+                <div class="result-box">Record if Probable & Estimable</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. Bond
+        function updBond(v) {
+            const p = document.getElementById('plank');
+            const r = document.getElementById('bond-res');
+            let deg = (v - 5) * 5; // 5 is neutral
+            p.style.transform = `rotate(${deg}deg)`;
+            
+            if(v > 5) { // Market > Coupon
+                r.innerText = "Discount (Price < 100)";
+                r.style.color = "#27ae60"; // Good for buyer? 
+                // Context: Price drops.
+            } else if (v < 5) {
+                r.innerText = "Premium (Price > 100)";
+                r.style.color = "#e74c3c";
+            } else {
+                r.innerText = "Par (100)";
+                r.style.color = "#333";
+            }
+        }
+
+        // 3. TS
+        function buyTS() {
+            document.getElementById('ts-res').innerText = "Equity: $900 (Decreased)";
+            document.getElementById('ts-res').style.color = "#e74c3c";
+        }
+
+        // 4. Lev
+        function updLev(v) {
+            const r = document.getElementById('lev-res');
+            if(v > 80) { r.innerText="High Risk (Bankruptcy)"; r.style.color="#e74c3c"; }
+            else if (v < 20) { r.innerText="Low Risk (Low Return)"; r.style.color="#f39c12"; }
+            else { r.innerText="Optimal Zone"; r.style.color="#27ae60"; }
+        }
+
+        // 5. Div
+        function divDate(t) {
+            const r = document.getElementById('div-res');
+            if(t==='dec') r.innerText="Liability Created (RE ↓)";
+            else r.innerText="Cash Paid (Liab ↓)";
+        }
+
+        // 6. Liab
+        function chkLiab(t) {
+            const r = document.getElementById('liab-res');
+            if(t==='non') { r.innerText="Correct (> 1 Year)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong"; r.style.color="#e74c3c"; }
+        }
+    </script>
+</body>
+</html>

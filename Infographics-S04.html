@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FMAA Session 4: Infographics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Styles --- */
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #2c3e50; }
+        .header { background: #ffffff; padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-weight: 700; font-size: 1.2rem; color: #27ae60; } 
+        .subtitle { color: #7f8c8d; font-size: 0.9rem; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #2c3e50; text-transform: uppercase; letter-spacing: 1px; }
+        .card-icon { font-size: 1.5rem; color: #27ae60; }
+        .module-copyright { font-size: 0.65rem; color: #95a5a6; text-align: center; margin-bottom: 15px; font-weight: 500; letter-spacing: 0.5px; border-bottom: 1px dashed #eee; padding-bottom: 5px; width: 100%; }
+        .interactive-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 180px; }
+        .controls { width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; }
+        input[type=range] { width: 100%; cursor: pointer; }
+        .result-box { margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; border: 1px solid #eee; }
+        .footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.8rem; width: 100%; grid-column: 1 / -1; }
+        
+        /* Module Specific */
+        .chart-box { width: 100%; height: 100px; border-left: 2px solid #333; border-bottom: 2px solid #333; position: relative; }
+        .chart-line { position: absolute; background: #3498db; transition: all 0.5s; }
+        .venn-container { position: relative; width: 150px; height: 120px; }
+        .venn-circle { position: absolute; width: 80px; height: 80px; border-radius: 50%; opacity: 0.7; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.7rem; }
+        .bucket { width: 80px; height: 80px; border: 2px solid #333; border-radius: 0 0 10px 10px; display: flex; align-items: center; justify-content: center; margin: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">FMAA: Interactive Modules</div>
+        <div class="subtitle">Session 4: Cost Management</div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">1. Fixed Cost Behavior</div><div class="card-icon">➖</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="chart-box">
+                    <div id="fc-line" class="chart-line" style="top:20px; left:0; width:100%; height:2px;"></div>
+                </div>
+                <div class="controls">
+                    <label>Volume: <span id="fc-vol">Low</span></label>
+                    <input type="range" min="1" max="100" value="10" oninput="updFC(this.value)">
+                </div>
+                <div class="result-box" id="fc-res">Total Cost: $1000</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">2. Fixed Cost PER UNIT</div><div class="card-icon">📉</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="chart-box">
+                    <div id="fcu-line" class="chart-line" style="background:#e74c3c; width:100%; height:2px; transform-origin:left;"></div>
+                </div>
+                <div class="controls">
+                    <label>Volume Increase ➡️</label>
+                    <input type="range" min="1" max="100" value="1" oninput="updFCU(this.value)">
+                </div>
+                <div class="result-box" id="fcu-res">Unit Cost Drops!</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">3. Variable Cost Behavior</div><div class="card-icon">📈</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="chart-box">
+                    <div id="vc-line" class="chart-line" style="bottom:0; left:0; width:0%; height:2px; transform-origin:left; transform:rotate(-45deg);"></div>
+                </div>
+                <div class="controls">
+                    <label>Volume: <span id="vc-vol">Low</span></label>
+                    <input type="range" min="1" max="100" value="1" oninput="updVC(this.value)">
+                </div>
+                <div class="result-box" id="vc-res">Total Cost Increases</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">4. Product vs Period</div><div class="card-icon">📦</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-weight:bold; margin-bottom:5px;">Factory Glue</div>
+                <div style="display:flex; gap:10px;">
+                    <div class="bucket" style="border-color:#27ae60;">Inventory</div>
+                    <div class="bucket" style="border-color:#e74c3c;">Expense</div>
+                </div>
+                <div class="controls">
+                    <button onclick="sortCost('prod')">Inventory</button>
+                    <button onclick="sortCost('per')">Expense</button>
+                </div>
+                <div class="result-box" id="sort-res">Select Bucket</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">5. Prime vs Conversion</div><div class="card-icon">⭕</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div class="venn-container">
+                    <div class="venn-circle" style="background:#3498db; left:0; top:20px;">DM</div>
+                    <div class="venn-circle" style="background:#9b59b6; left:35px; top:20px;">DL</div>
+                    <div class="venn-circle" style="background:#e67e22; left:70px; top:20px;">MOH</div>
+                </div>
+                <div class="controls">
+                    <button onclick="showPC('prime')">Prime</button>
+                    <button onclick="showPC('conv')">Conversion</button>
+                </div>
+                <div class="result-box" id="pc-res">DL is in Both!</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">6. Overhead Allocation</div><div class="card-icon">🏗️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div>Rent: $1000</div>
+                <div>Units: <input type="number" id="units" value="10" style="width:50px"></div>
+                <div class="controls"><button onclick="calcAlloc()">Allocate</button></div>
+                <div class="result-box" id="alloc-res">Cost/Unit: ?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">7. Opportunity Cost</div><div class="card-icon">🤔</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; justify-content:space-between; width:100%;">
+                    <div style="border:1px solid #ccc; padding:5px;">Study</div>
+                    <div style="border:1px solid #ccc; padding:5px;">Work ($20/hr)</div>
+                </div>
+                <div class="result-box">Cost of Studying = $20</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">8. Sunk Cost</div><div class="card-icon">⚓</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:2rem; color:#95a5a6;">💸</div>
+                <div class="result-box">Already Spent. Ignore it.</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">9. High-Low Method</div><div class="card-icon">📏</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="font-size:0.8rem; text-align:left;">
+                    <div>High: $200 (100u)</div>
+                    <div>Low: $100 (50u)</div>
+                </div>
+                <div class="controls"><button onclick="calcHL()">Calculate Slope</button></div>
+                <div class="result-box" id="hl-res">Variable Rate: ?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">10. Direct vs Indirect</div><div class="card-icon">🎯</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div id="cost-ex" style="font-weight:bold;">Scooter Tires</div>
+                <div class="controls">
+                    <button onclick="di('d')">Direct</button>
+                    <button onclick="di('i')">Indirect</button>
+                </div>
+                <div class="result-box" id="di-res">Traceable?</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">11. Cost Flow</div><div class="card-icon">➡️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="display:flex; font-size:0.7rem; gap:2px;">
+                    <div style="border:1px solid #333; padding:2px;">Mat</div>➡️
+                    <div style="border:1px solid #333; padding:2px;">WIP</div>➡️
+                    <div style="border:1px solid #333; padding:2px;">FG</div>➡️
+                    <div style="border:1px solid #333; padding:2px;">COGS</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><div class="card-title">12. Operating Leverage</div><div class="card-icon">⚙️</div></div>
+            <div class="module-copyright">Copyright © 2026 TillSkill.com</div>
+            <div class="interactive-area">
+                <div style="width:100%; height:20px; background:#ddd;">
+                    <div style="width:80%; height:100%; background:#e74c3c;">Fixed Cost</div>
+                </div>
+                <div class="result-box">High Fixed = High Risk/Reward</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">Copyright © 2026 TillSkill.com</div>
+
+    <script>
+        // 1. FC
+        function updFC(v) {
+            document.getElementById('fc-vol').innerText = v;
+            // Line stays flat
+        }
+
+        // 2. FC Per Unit
+        function updFCU(v) {
+            let y = 100 - v; // Simple visual approx
+            document.getElementById('fcu-line').style.transform = `rotate(${y/3}deg)`;
+            document.getElementById('fcu-res').innerText = "Spreading the Cost";
+        }
+
+        // 3. VC
+        function updVC(v) {
+            document.getElementById('vc-vol').innerText = v;
+            document.getElementById('vc-line').style.width = v + "%";
+        }
+
+        // 4. Sort
+        function sortCost(t) {
+            const r = document.getElementById('sort-res');
+            if(t==='prod') { r.innerText="Correct (MOH -> Inventory)"; r.style.color="#27ae60"; }
+            else { r.innerText="Wrong. Glue is MOH (Product)"; r.style.color="#e74c3c"; }
+        }
+
+        // 5. Prime/Conv
+        function showPC(t) {
+            const r = document.getElementById('pc-res');
+            if(t==='prime') r.innerText = "Prime = DM + DL";
+            else r.innerText = "Conversion = DL + MOH";
+        }
+
+        // 6. Alloc
+        function calcAlloc() {
+            let u = document.getElementById('units').value;
+            let c = 1000/u;
+            document.getElementById('alloc-res').innerText = "Cost/Unit: $" + c.toFixed(2);
+        }
+
+        // 9. High Low
+        function calcHL() {
+            // (200-100)/(100-50) = 100/50 = 2
+            document.getElementById('hl-res').innerText = "Variable Rate: $2/unit";
+        }
+
+        // 10. Direct/Ind
+        function di(t) {
+            const r = document.getElementById('di-res');
+            if(t==='d') { r.innerText="Correct (Directly Traced)"; r.style.color="#27ae60"; }
+            else { r.innerText="Incorrect"; r.style.color="#e74c3c"; }
+        }
+    </script>
+</body>
+</html>
